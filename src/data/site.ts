@@ -1,4 +1,5 @@
-/* All site content lives here. */
+/* All site content lives here.
+   Photos: put the file in src/assets/photos and write its file name, e.g. photo: "karen-residence.jpg" */
 /* Stand-in stock photos, Unsplash License. Not Songe work: replace with real floors, and never use them as projects.
      hero: Julia Taubitz, https://unsplash.com/photos/empty-modern-exhibition-hall-with-reflective-floor-and-lights-l2KIgTXDCxY
      epoxy: Ricardo Gomez Angel, https://unsplash.com/photos/commercial-kitchen-with-stainless-steel-equipment-rO6709B116E
@@ -32,38 +33,38 @@ export const SITE = {
     headline: "Seamless epoxy and resin floors across Nairobi since 2012",
     intro: "Epoxy, polyurethane and resin floors for hospitals, kitchens, warehouses and homes. Every slab is ground and tested before we coat.",
     cta: "Book a floor survey",
-    photo: "https://images.unsplash.com/photo-1774021793488-f2902f8e1321",
+    photo: "hero.jpg",
     alt: "Empty hall with a dark, glossy floor reflecting the ceiling lights"
   },
-  crew: { photo: "https://images.unsplash.com/photo-1764856601179-dfeca7b37e4c", alt: "Two workers in overalls pouring concrete onto a floor slab" },
+  crew: { photo: "crew.jpg", alt: "Two workers in overalls pouring concrete onto a floor slab" },
   stats: [ { v: "85,000 m²", k: "Floor coated and laid" }, { v: "14", k: "Years laying floors" }, { v: "320+", k: "Projects finished" }, { v: "24", k: "Applicators and finishers" } ],
   finishes: [
     { key: "epoxy", name: "Epoxy floor coatings", text: "Self-levelling and roller applied epoxy systems that are seamless, hygienic and wipe clean.", best: "Hospitals, labs, kitchens, garages", lead: "3 to 5 days", alt: "Commercial kitchen with a smooth pale floor", rooms: {
-      "hospitals": { photo: "https://images.unsplash.com/photo-1719934398679-d764c1410770", alt: "Bright hospital corridor with a smooth pale floor" },
-      "labs": { photo: "https://images.unsplash.com/photo-1579154204601-01588f351e67", alt: "Laboratory with a clean white floor between the benches" },
-      "kitchens": { photo: "https://images.unsplash.com/photo-1790156591384-dbb7c31b0062", alt: "Commercial kitchen with steel counters and a pale floor" },
-      "garages": { photo: "https://images.unsplash.com/photo-1786531568638-600731a4a224", alt: "White sports car on a glossy grey and green garage floor" }
-    }, photo: "https://images.unsplash.com/photo-1589109807644-924edf14ee09" },
+      "hospitals": { photo: "epoxy-hospitals.jpg", alt: "Bright hospital corridor with a smooth pale floor" },
+      "labs": { photo: "epoxy-labs.jpg", alt: "Laboratory with a clean white floor between the benches" },
+      "kitchens": { photo: "epoxy-kitchens.jpg", alt: "Commercial kitchen with steel counters and a pale floor" },
+      "garages": { photo: "epoxy-garages.jpg", alt: "White sports car on a glossy grey and green garage floor" }
+    }, photo: "epoxy.jpg" },
     { key: "concrete", name: "Industrial coatings", text: "Heavy duty polyurethane and epoxy screeds for forklifts, chemicals and constant traffic.", best: "Warehouses, factories", lead: "1 to 2 weeks", alt: "Empty warehouse with a glossy grey floor", rooms: {
-      "warehouses": { photo: "https://images.unsplash.com/photo-1771530789155-b1f03fbf82b5", alt: "Empty warehouse with a high-gloss pale floor" },
-      "factories": { photo: "https://images.unsplash.com/photo-1716191299945-4c5b89703971", alt: "Factory with a glossy dark floor and white safety lines" }
-    }, photo: "https://images.unsplash.com/photo-1772300704502-410f0fbd43bb" },
-    { key: "screed", name: "Surface preparation", text: "Diamond grinding, crack and joint repair and levelling screeds, so the coating bonds for good.", best: "Every coated floor", lead: "From 1 day", alt: "Bare grey slab surface", photo: "https://images.unsplash.com/photo-1515895309288-a3815ab7cf81" },
+      "warehouses": { photo: "concrete-warehouses.jpg", alt: "Empty warehouse with a high-gloss pale floor" },
+      "factories": { photo: "concrete-factories.jpg", alt: "Factory with a glossy dark floor and white safety lines" }
+    }, photo: "concrete.jpg" },
+    { key: "screed", name: "Surface preparation", text: "Diamond grinding, crack and joint repair and levelling screeds, so the coating bonds for good.", best: "Every coated floor", lead: "From 1 day", alt: "Bare grey slab surface", photo: "screed.jpg" },
     { key: "terrazzo", name: "Terrazzo", text: "Cast in situ and resin terrazzo, ground and polished on site.", best: "Halls, lobbies, stairs", lead: "2 to 4 weeks", alt: "Black and white checkered speckled floor", rooms: {
-      "halls": { photo: "https://images.unsplash.com/photo-1769488718464-882e6c1adfd9", alt: "Long hall with a polished floor reflecting the windows" },
-      "lobbies": { photo: "https://images.unsplash.com/photo-1565262353342-6e919eab5b58", alt: "Large bright lobby with a pale polished floor" },
-      "stairs": { photo: "https://images.unsplash.com/photo-1796835751805-0ee2e1533c87", alt: "Spiral staircase with dark speckled steps" }
-    }, photo: "https://images.unsplash.com/photo-1764670281751-8b7874d2d85f" },
+      "halls": { photo: "terrazzo-halls.jpg", alt: "Long hall with a polished floor reflecting the windows" },
+      "lobbies": { photo: "terrazzo-lobbies.jpg", alt: "Large bright lobby with a pale polished floor" },
+      "stairs": { photo: "terrazzo-stairs.jpg", alt: "Spiral staircase with dark speckled steps" }
+    }, photo: "terrazzo.jpg" },
     { key: "tile", name: "Tile", text: "Porcelain, ceramic and large format tiles, laid to setting out lines with levelling clips.", best: "Homes, offices, lobbies", lead: "1 to 2 days per room", alt: "Large marble-look floor tiles", rooms: {
-      "homes": { photo: "https://images.unsplash.com/flagged/photo-1556438758-872c68902f60", alt: "White room with glossy diagonal floor tiles" },
-      "offices": { photo: "https://images.unsplash.com/photo-1686100510540-4c29a46de6e9", alt: "Office lounge with large stone-look floor tiles" },
-      "lobbies": { photo: "https://images.unsplash.com/photo-1768270181430-3e3672a32283", alt: "Grand lobby with patterned polished tiles" }
-    }, photo: "https://images.unsplash.com/photo-1706629503586-2731f65587ae" },
+      "homes": { photo: "tile-homes.jpg", alt: "White room with glossy diagonal floor tiles" },
+      "offices": { photo: "tile-offices.jpg", alt: "Office lounge with large stone-look floor tiles" },
+      "lobbies": { photo: "tile-lobbies.jpg", alt: "Grand lobby with patterned polished tiles" }
+    }, photo: "tile.jpg" },
     { key: "timber", name: "Timber and SPC", text: "Engineered wood, laminate and SPC click floors over a levelled base.", best: "Homes, hotels, offices", lead: "2 to 4 days per floor", alt: "Sunlit room with a wooden floor", rooms: {
-      "homes": { photo: "https://images.unsplash.com/photo-1668910242969-bd2933e7a5cf", alt: "Bright empty room with a light wooden floor" },
-      "hotels": { photo: "https://images.unsplash.com/photo-1734456416941-416c08f0778e", alt: "Hotel room with a warm wooden floor and woven rug" },
-      "offices": { photo: "https://images.unsplash.com/photo-1686100511314-7d4a52987f2f", alt: "Office with a long table on a wooden floor" }
-    }, photo: "https://images.unsplash.com/photo-1757742690834-aa581b9f53b2" }
+      "homes": { photo: "timber-homes.jpg", alt: "Bright empty room with a light wooden floor" },
+      "hotels": { photo: "timber-hotels.jpg", alt: "Hotel room with a warm wooden floor and woven rug" },
+      "offices": { photo: "timber-offices.jpg", alt: "Office with a long table on a wooden floor" }
+    }, photo: "timber.jpg" }
   ],
   projects: [
     { name: "Upper Hill Medical Centre", area: 1800, type: "epoxy", place: "Upper Hill", year: 2024, scope: "1,800 m² self-levelling epoxy", photo: "" },

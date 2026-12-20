@@ -10,7 +10,7 @@ import { SITE, finishName, slug } from "../data/site";
 ["floors", "projects", "about", "contact"].includes(location.hash.slice(1)) && location.replace("/" + location.hash.slice(1) + "/");
 </script>
 <section class="hero">
-  <Swatch photo={SITE.hero.photo} alt={SITE.hero.alt} finish="epoxy" sizes="max(100vw, 130vh)" eager />
+  <Swatch photo={SITE.hero.photo} alt={SITE.hero.alt} finish="epoxy" sizes="max(100vw, 130vh)" eager tall />
   <div class="wrap">
     <h1 id="heroH">{SITE.hero.headline}</h1>
     <div class="hrow"><p class="lede">{SITE.hero.intro}</p>

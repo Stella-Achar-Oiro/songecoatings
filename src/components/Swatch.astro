@@ -1,14 +1,16 @@
 ---
 import { drawSwatch } from "../lib/swatches";
-interface Props { finish?: string; seed?: number; photo?: string; alt?: string; caption?: string; sizes?: string; eager?: boolean; on?: boolean }
-const { finish = "", seed = 1, photo, alt = "", caption, sizes = "100vw", eager = false, on = false } = Astro.props;
-// Unsplash resizes on request; local files are served as they are.
-const at = (w: number) => `${photo}?auto=format&fit=crop&w=${w}&q=75`;
-const remote = photo?.startsWith("https://images.unsplash.com/");
+import { photoSet, WIDTHS } from "../lib/photos";
+interface Props { finish?: string; seed?: number; photo?: string; alt?: string; caption?: string; sizes?: string; eager?: boolean; on?: boolean; tall?: boolean }
+const { finish = "", seed = 1, photo, alt = "", caption, sizes = "100vw", eager = false, on = false, tall = false } = Astro.props;
+const set = photo ? await photoSet(photo, WIDTHS) : null;
+// Phones get an upright crop of a full-screen photo instead of a wide one they mostly hide
+const upright = photo && tall ? await photoSet(photo, [480, 720, 960], 1.5) : null;
+const img = set && { src: set.src, srcset: set.srcset, sizes, alt, loading: eager ? "eager" as const : "lazy" as const, fetchpriority: eager ? "high" as const : undefined };
 ---
 <div class:list={["sw", { on }]}>
-  {photo
-    ? <img src={remote ? at(1200) : photo} srcset={remote ? [480, 800, 1200, 2000].map(w => `${at(w)} ${w}w`).join(", ") : undefined} sizes={remote ? sizes : undefined} alt={alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} />
+  {img
+    ? upright ? <picture><source media="(max-width: 700px)" srcset={upright.srcset} sizes="100vw" /><img {...img} /></picture> : <img {...img} />
     : <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={drawSwatch(finish, seed)} />}
   {!photo && caption && <span class="cap">Photo · {caption}</span>}
 </div>

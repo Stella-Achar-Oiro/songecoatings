@@ -1,12 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import Swatch from "../components/Swatch.astro";
+import { photoSet, WIDTHS } from "../lib/photos";
 import { SITE } from "../data/site";
 const prep = SITE.finishes.find(f => f.key === "screed")!;
 const systems = SITE.finishes.filter(f => f !== prep).map(f => ({ ...f, uses: f.best.split(", ").map(u => u.toLowerCase()) }));
 const inText = (name: string) => name[0].toLowerCase() + name.slice(1); // keeps "SPC" in capitals
-const at = (photo: string, w: number) => `${photo}?auto=format&fit=crop&w=${w}&q=75`;
-const roomData = (rooms: Record<string, { photo: string; alt: string } | undefined> = {}) => JSON.stringify(Object.fromEntries(Object.entries(rooms).flatMap(([b, r]) => !r ? [] : [[b, { alt: r.alt, src: at(r.photo, 1200), srcset: [480, 800, 1200, 2000].map(w => `${at(r.photo, w)} ${w}w`).join(", ") }]])));
+const roomData = async (rooms: Record<string, { photo: string; alt: string } | undefined> = {}) => JSON.stringify(Object.fromEntries(await Promise.all(Object.entries(rooms).flatMap(([b, r]) => !r ? [] : [photoSet(r.photo, WIDTHS).then(set => [b, { alt: r.alt, ...set }])]))));
+const roomSets = await Promise.all(systems.map(f => roomData(f.rooms)));
 const buildings = [...new Set(systems.flatMap(f => f.uses))];
 ---
 <Base title={`Coatings and floors | ${SITE.company.name}`} description="Find the right floor for your building in Nairobi: epoxy, industrial coatings, terrazzo, tile and timber, with typical times and where each works best.">
@@ -19,7 +20,7 @@ const buildings = [...new Set(systems.flatMap(f => f.uses))];
   <p class="found" id="found" role="status">{systems.length} systems</p>
 </div></section>
 <div class="plates" id="plates">
-  {systems.map((f, i) => <article class="plate" id={f.key} data-uses={f.uses.join("|")} data-rooms={roomData(f.rooms)}>
+  {systems.map((f, i) => <article class="plate" id={f.key} data-uses={f.uses.join("|")} data-rooms={roomSets[i]}>
     <Swatch finish={f.key} seed={11 + i * 7} photo={f.photo} alt={f.alt} sizes="(max-width: 800px) 100vw, 60vw" eager={i === 0} />
     <div class="pt"><h2>{f.name}</h2><p>{f.text}</p>
       <dl><div><dt>Best for</dt><dd>{f.uses.map((u, n) => <Fragment>{n > 0 && ", "}<span data-u={u}>{u}</span></Fragment>)}</dd></div><div><dt>Typical time</dt><dd>{f.lead}</dd></div></dl>
