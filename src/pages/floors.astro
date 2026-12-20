@@ -2,13 +2,37 @@
 import Base from "../layouts/Base.astro";
 import Swatch from "../components/Swatch.astro";
 import { SITE } from "../data/site";
-const [lead, ...rest] = SITE.finishes;
-const recent = SITE.projects.filter(p => p.type === lead.key).map(p => p.name).join(", ") || "Ask us for references";
+const prep = SITE.finishes.find(f => f.key === "screed")!;
+const systems = SITE.finishes.filter(f => f !== prep).map(f => ({ ...f, uses: f.best.split(", ").map(u => u.toLowerCase()) }));
+const inText = (name: string) => name[0].toLowerCase() + name.slice(1); // keeps "SPC" in capitals
+const buildings = [...new Set(systems.flatMap(f => f.uses))];
 ---
-<Base title={`Coatings and floors | ${SITE.company.name}`} description="Epoxy, industrial coatings, surface preparation, terrazzo, tile and timber floors in Nairobi, with typical times and where each works best.">
-<section class="band ph"><div class="wrap"><h1>Coatings and floors</h1><p class="lede">{SITE.services.intro}</p></div></section>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <article class="fin" id={lead.key}><Swatch finish={lead.key} seed={11} photo={lead.photo} alt={lead.alt} sizes="(max-width: 800px) 92vw, 680px" eager /><div><h2>{lead.name}</h2><p class="lede">{lead.text}</p><dl><dt>Best for</dt><dd>{lead.best}</dd><dt>Typical time</dt><dd>{lead.lead}</dd><dt>Recent</dt><dd>{recent}</dd></dl><p><a class="btn" href={`/contact/?system=${lead.key}`} style="margin-top:20px">Ask about {lead.name.toLowerCase()}</a></p></div></article>
-  <div class="fins2">{rest.map((f, i) => <article class="fc rv" id={f.key}><Swatch finish={f.key} seed={18 + i * 7} photo={f.photo} alt={f.alt} sizes="(max-width: 800px) 92vw, 600px" /><h3>{f.name}</h3><p>{f.text}</p><small><b>Best for</b> {f.best} · <b>Time</b> {f.lead}</small><a href={`/contact/?system=${f.key}`}>Ask about {f.name.toLowerCase()} →</a></article>)}</div>
+<Base title={`Coatings and floors | ${SITE.company.name}`} description="Find the right floor for your building in Nairobi: epoxy, industrial coatings, terrazzo, tile and timber, with typical times and where each works best.">
+<section class="band pick"><div class="wrap">
+  <h1>What is the floor for?</h1>
+  <p class="lede">{SITE.services.intro}</p>
+  <div class="uses" id="uses" role="group" aria-label="Show systems for a type of building">
+    <button type="button" data-use="" aria-pressed="true">everything</button>{buildings.map(b => <button type="button" data-use={b} aria-pressed="false">{b}</button>)}
+  </div>
+  <p class="found" id="found" role="status">{systems.length} systems</p>
+</div></section>
+<div class="plates" id="plates">
+  {systems.map((f, i) => <article class="plate" id={f.key} data-uses={f.uses.join("|")}>
+    <Swatch finish={f.key} seed={11 + i * 7} photo={f.photo} alt={f.alt} sizes="(max-width: 800px) 100vw, 60vw" eager={i === 0} />
+    <div class="pt"><h2>{f.name}</h2><p>{f.text}</p>
+      <dl><div><dt>Best for</dt><dd>{f.uses.map((u, n) => <Fragment>{n > 0 && ", "}<span data-u={u}>{u}</span></Fragment>)}</dd></div><div><dt>Typical time</dt><dd>{f.lead}</dd></div></dl>
+      <a class="btn" href={`/contact/?system=${f.key}`}>Ask about {inText(f.name)}</a></div>
+  </article>)}
+</div>
+<section class="band under" id={prep.key}><div class="wrap">
+  <div><h2>Under every coated floor, the same careful start</h2><p class="lede">{prep.text}</p>
+    <dl><div><dt>System</dt><dd>{prep.name}</dd></div><div><dt>Typical time</dt><dd>{prep.lead}</dd></div></dl>
+    <a class="btn" href={`/contact/?system=${prep.key}`}>Ask about {inText(prep.name)}</a></div>
+  <Swatch finish={prep.key} photo={prep.photo} alt={prep.alt} sizes="(max-width: 800px) 92vw, 560px" />
+</div></section>
+<section class="band unsure"><div class="wrap">
+  <h2>Not sure which one you need?</h2>
+  <p class="lede">We test your slab, then show you the finish on your own site with a price per m².</p>
+  <a class="btn" href="/contact/">{SITE.hero.cta}</a>
 </div></section>
 </Base>

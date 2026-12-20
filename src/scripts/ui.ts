@@ -70,6 +70,27 @@ document.addEventListener("astro:page-load", () => {
   list?.addEventListener("pointerover", showRow, { signal });
   list?.addEventListener("focusin", showRow, { signal });
 
+  /* Floors: show the systems that suit a building. The choice lives in the address, so it can be shared */
+  const uses = $("uses");
+  const pick = (use: string) => {
+    const plates = [...document.querySelectorAll<HTMLElement>("#plates .plate")];
+    plates.forEach(p => { p.hidden = use !== "" && !p.dataset.uses!.split("|").includes(use); });
+    uses!.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.use === use)));
+    document.querySelectorAll<HTMLElement>("#plates [data-u]").forEach(u => u.classList.toggle("hit", u.dataset.u === use));
+    const n = plates.filter(p => !p.hidden).length;
+    $("found")!.textContent = `${n} ${n === 1 ? "system" : "systems"}${use && ` for ${use}`}`;
+  };
+  if (uses) {
+    const asked = new URLSearchParams(location.search).get("for") ?? "";
+    if (asked && [...uses.querySelectorAll("button")].some(b => b.dataset.use === asked)) pick(asked);
+    uses.addEventListener("click", e => {
+      const use = (e.target as HTMLElement).closest("button")?.dataset.use;
+      if (use === undefined) return;
+      pick(use);
+      history.replaceState(history.state, "", use ? `?for=${use}` : location.pathname);
+    }, { signal });
+  }
+
   /* Project filter */
   const tabs = $("tabs");
   tabs?.addEventListener("click", e => {
