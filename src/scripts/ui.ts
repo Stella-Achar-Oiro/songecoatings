@@ -72,8 +72,28 @@ document.addEventListener("astro:page-load", () => {
 
   /* Floors: show the systems that suit a building. The choice lives in the address, so it can be shared */
   const uses = $("uses");
+  /* Each system has a photo for each building. The new photo is laid over the old one, like a coat */
+  const first = new Map<Element, HTMLImageElement>();
+  const want = new Map<Element, string>();
+  const dress = async (plate: HTMLElement, use: string) => {
+    const box = plate.querySelector(".sw")!, room = JSON.parse(plate.dataset.rooms ?? "{}")[use];
+    if (!first.has(plate)) first.set(plate, box.querySelector("img")!);
+    if (want.get(plate) === use) return;
+    want.set(plate, use);
+    first.get(plate)!.loading = "eager"; // a lazy photo never loads while it is off the page
+    const img = room ? Object.assign(new Image(), { sizes: first.get(plate)!.sizes, srcset: room.srcset, src: room.src, alt: room.alt }) : first.get(plate)!;
+    if (box.lastElementChild === img) return;
+    try { await img.decode(); } catch { want.delete(plate); return; } // photo did not load: keep the one already showing
+    if (want.get(plate) !== use || signal.aborted) return;
+    const old = [...box.children];
+    box.append(img);
+    if (motion) await img.animate({ clipPath: ["inset(0 100% 0 0)", "inset(0)"] }, { duration: 700, easing: "cubic-bezier(.6,0,.2,1)" }).finished.catch(() => {});
+    old.forEach(o => { if (o !== img && box.lastElementChild === img) o.remove(); });
+  };
   const pick = (use: string) => {
     const plates = [...document.querySelectorAll<HTMLElement>("#plates .plate")];
+    plates.forEach(p => { if (!use || p.dataset.uses!.split("|").includes(use)) dress(p, use); });
+    plates.forEach(p => { const a = p.querySelector<HTMLAnchorElement>(".btn")!; const to = new URL(a.href); use ? to.searchParams.set("for", use) : to.searchParams.delete("for"); a.href = to.pathname + to.search; });
     plates.forEach(p => { p.hidden = use !== "" && !p.dataset.uses!.split("|").includes(use); });
     uses!.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.use === use)));
     document.querySelectorAll<HTMLElement>("#plates [data-u]").forEach(u => u.classList.toggle("hit", u.dataset.u === use));
@@ -88,6 +108,12 @@ document.addEventListener("astro:page-load", () => {
       if (use === undefined) return;
       pick(use);
       history.replaceState(history.state, "", use ? `?for=${use}` : location.pathname);
+      /* Bring the photo into view but keep the choices on screen */
+      const photo = $("plates")!.getBoundingClientRect().top;
+      if (photo > innerHeight * 0.6) {
+        const y = scrollY + Math.min(uses.getBoundingClientRect().top - 84, photo - innerHeight * 0.4);
+        if (lenis) lenis.scrollTo(y); else scrollTo(0, y);
+      }
     }, { signal });
   }
 
@@ -104,10 +130,12 @@ document.addEventListener("astro:page-load", () => {
     });
   }, { signal });
 
-  /* "Ask about epoxy" opens the form with epoxy chosen */
-  const key = new URLSearchParams(location.search).get("system");
-  const option = [...document.querySelectorAll<HTMLOptionElement>("#ft option")].find(o => key && o.dataset.key === key);
-  if (option) option.selected = true;
+  /* "Ask about epoxy" opens the form with epoxy, and the building, already chosen */
+  const asked = new URLSearchParams(location.search);
+  for (const [name, id] of [["system", "ft"], ["for", "fb"]]) {
+    const option = [...document.querySelectorAll<HTMLOptionElement>(`#${id} option`)].find(o => o.dataset.key && o.dataset.key === asked.get(name));
+    if (option) { option.selected = true; $<HTMLDetailsElement>("more")!.open = true; }
+  }
 
   cleanup = () => { ac.abort(); io.disconnect(); lenis?.destroy(); cleanup = () => {}; };
 });

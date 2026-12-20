@@ -1,19 +1,26 @@
 ---
 import Base from "../layouts/Base.astro";
+import Swatch from "../components/Swatch.astro";
 import { SITE } from "../data/site";
 const A = SITE.about;
+const clients = A.clients.map(c => c.toLowerCase());
+const list = `${clients.slice(0, -1).join(", ")} and ${clients.at(-1)}`;
 ---
-<Base title={`About | ${SITE.company.name}`} description={`${A.founder}, ${A.role} of ${SITE.company.name} in Nairobi, and how every floor job runs from survey to handover.`}>
-<section class="band"><div class="wrap ab">
-  <div class="sw">{A.photo
-    ? <img src={A.photo} alt={`${A.founder} on site`} />
-    : <Fragment><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="200" fill="var(--pale)"/>{Array.from({ length: 30 }, (_, i) => <line x1={i * 14 - 200} y1="200" x2={i * 14} y2="0" stroke="var(--blue)" stroke-opacity=".2"/>)}</svg><span class="cap">Photo · {A.founder} on site</span></Fragment>}</div>
-  <div><h1 style="font-size:clamp(36px,4.6vw,58px)">{A.headline}</h1>
-    <blockquote>“{A.note}”</blockquote><div class="sig">{A.founder}<span>{A.role}</span></div>
-    <div class="who"><h3>Who we lay floors for</h3><ul>{A.clients.map(c => <li>{c}</li>)}</ul></div></div>
+<Base title={`About | ${SITE.company.name}`} description={`How ${SITE.company.name} runs every floor job in ${SITE.company.town}, from survey to handover.`}>
+<section class="band say"><div class="wrap">
+  <h1>{A.headline}</h1>
+  <p class="for">We lay floors for {list}.</p>
 </div></section>
-<section class="band" style="background:var(--pale)"><div class="wrap">
-  <div class="head rv"><div><h2>How every job runs</h2><p class="lede">Same five stages on every floor, from the first moisture test to the care sheet.</p></div></div>
-  <ol class="steps">{SITE.process.map((s, i) => <li style={`top:${90 + i * 16}px`}><b>{i + 1}</b><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
+<section class="band runs"><div class="wrap">
+  <div class="in"><h2>How every job runs</h2><p class="lede">Same five stages on every floor, from the first moisture test to the care sheet.</p></div>
+  <ol>{SITE.process.map((s, i) => <li><b>{i + 1}</b><div><h3>{s.name}</h3><p>{s.text}</p></div></li>)}</ol>
+</div></section>
+<section class="band man"><div class:list={["wrap", { pic: A.photo }]}>
+  {A.photo && <Swatch photo={A.photo} alt={`${A.founder} on site`} sizes="(max-width: 800px) 92vw, 540px" />}
+  <div>
+    {A.note && <blockquote>“{A.note}”</blockquote>}
+    <h2>{A.founder}</h2><p class="lede">{A.role}</p>
+    <div class="ctas"><a class="btn" href="/contact/">{SITE.hero.cta}</a><a class="more" href={"tel:" + SITE.contact.phone.replace(/\s/g, "")}>Call {SITE.contact.phone}</a></div>
+  </div>
 </div></section>
 </Base>
