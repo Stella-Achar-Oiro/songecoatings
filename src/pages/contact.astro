@@ -1,14 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 import { SITE } from "../data/site";
 const K = SITE.contact;
 const hello = encodeURIComponent(`Hello ${SITE.company.name}, I would like to book a floor survey.`);
 const buildings = [...new Set(SITE.finishes.filter(f => f.key !== "screed").flatMap(f => f.best.toLowerCase().split(", ")))];
 ---
 <Base title={`Book a floor survey | ${SITE.company.name}`} description="Tell us about your floor in Nairobi. Call, WhatsApp or send an enquiry to book a floor survey.">
+<PageHero title="Tell us about your floor" head={SITE.heads.contact} short><p class="lede">We reply the same working day and measure in person before we quote.</p></PageHero>
 <section class="band"><div class="wrap ct">
-  <div><h1>Tell us about your floor</h1><p class="lede">We reply the same working day and measure in person before we quote.</p>
-    <div class="lines"><a href={"tel:" + K.phone.replace(/\s/g, "")}><span>{K.phone}</span><small>Call</small></a><a href={`https://wa.me/${K.whatsapp}?text=${hello}`}><span>WhatsApp</span><small>Send a message</small></a></div>
+  <div>    <div class="lines"><a href={"tel:" + K.phone.replace(/\s/g, "")}><span>{K.phone}</span><small>Call</small></a><a href={`https://wa.me/${K.whatsapp}?text=${hello}`}><span>WhatsApp</span><small>Send a message</small></a></div>
     <dl>{K.email && <div><dt>Email</dt><dd><a href={"mailto:" + K.email}>{K.email}</a></dd></div>}<div><dt>Visit</dt><dd>{K.address}</dd></div><div><dt>Hours</dt><dd>{K.hours}</dd></div></dl></div>
   <!-- Netlify finds this form at deploy time and stores each submission. data-astro-reload makes it a normal browser submit. -->
   <form id="f" name="floor-survey" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website" data-astro-reload>

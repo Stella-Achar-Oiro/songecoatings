@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 import Swatch from "../components/Swatch.astro";
 import { SITE } from "../data/site";
 const A = SITE.about;
@@ -7,10 +8,7 @@ const clients = A.clients.map(c => c.toLowerCase());
 const list = `${clients.slice(0, -1).join(", ")} and ${clients.at(-1)}`;
 ---
 <Base title={`About | ${SITE.company.name}`} description={`How ${SITE.company.name} runs every floor job in ${SITE.company.town}, from survey to handover.`}>
-<section class="band say"><div class="wrap">
-  <h1>{A.headline}</h1>
-  <p class="for">We lay floors for {list}.</p>
-</div></section>
+<PageHero title={A.headline} head={SITE.heads.about}><p class="lede">We lay floors for {list}.</p></PageHero>
 <section class="band runs"><div class="wrap">
   <div class="in"><h2>How every job runs</h2><p class="lede">Same five stages on every floor, from the first moisture test to the care sheet.</p></div>
   <ol>{SITE.process.map((s, i) => <li><b>{i + 1}</b><div><h3>{s.name}</h3><p>{s.text}</p></div></li>)}</ol>

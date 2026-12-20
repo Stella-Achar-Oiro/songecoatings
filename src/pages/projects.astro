@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 import Swatch from "../components/Swatch.astro";
 import { SITE, finishName, slug } from "../data/site";
 const projects = SITE.projects.map((p, i) => ({ ...p, id: slug(p.name), seed: 40 + i * 13 }));
@@ -9,10 +10,11 @@ const across = Math.min(220, drawn.reduce((sum, p) => sum + Math.sqrt(p.area!), 
 const types = [...new Set(projects.map(p => p.type))];
 ---
 <Base title={`Projects | ${SITE.company.name}`} description="Floors by Songe Coatings in Nairobi, drawn to scale, with the location, finish, area and year.">
-<section class="band reg"><div class="wrap">
-  <h1>Every floor, drawn to scale</h1>
+<PageHero title="Every floor, drawn to scale" head={SITE.heads.projects}>
   <p class="lede">Each square is one job, sized by its area. Choose one to see the details.</p>
   {!SITE.indexable && <p class="note">These are sample projects until the real ones are added.</p>}
+</PageHero>
+<section class="band reg"><div class="wrap">
   <div class="uses" id="tabs" role="group" aria-label="Filter projects by finish"><button type="button" aria-pressed="true" data-t="all">Everything</button>{types.map(t => <button type="button" aria-pressed="false" data-t={t}>{finishName(t)}</button>)}</div>
   <div class="draw" style={`--across:${across.toFixed(2)};--gaps:${drawn.length - 1}`}>
   <div class="scale" id="scale">{drawn.map((p, i) => <a class="sq" href={`#${p.id}`} data-p={p.id} data-type={p.type} data-area={p.area} style={`--side:${Math.sqrt(p.area!).toFixed(2)};--i:${i}`} aria-label={`${p.name}, ${p.area!.toLocaleString("en")} square metres`}><Swatch finish={p.type} seed={p.seed} photo={p.photo} sizes="400px" /><span>{p.area!.toLocaleString("en")} m²</span></a>)}</div>

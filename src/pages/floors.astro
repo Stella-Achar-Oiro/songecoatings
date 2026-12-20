@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 import Swatch from "../components/Swatch.astro";
 import { photoSet, WIDTHS } from "../lib/photos";
 import { SITE } from "../data/site";
@@ -11,9 +12,8 @@ const roomSets = await Promise.all(systems.map(f => roomData(f.rooms)));
 const buildings = [...new Set(systems.flatMap(f => f.uses))];
 ---
 <Base title={`Coatings and floors | ${SITE.company.name}`} description="Find the right floor for your building in Nairobi: epoxy, industrial coatings, terrazzo, tile and timber, with typical times and where each works best.">
+<PageHero title="What is the floor for?" head={SITE.heads.floors}><p class="lede">{SITE.services.intro}</p></PageHero>
 <section class="band pick"><div class="wrap">
-  <h1>What is the floor for?</h1>
-  <p class="lede">{SITE.services.intro}</p>
   <div class="uses" id="uses" role="group" aria-label="Show systems for a type of building">
     <button type="button" data-use="" aria-pressed="true">everything</button>{buildings.map(b => <button type="button" data-use={b} aria-pressed="false">{b}</button>)}
   </div>
@@ -21,7 +21,7 @@ const buildings = [...new Set(systems.flatMap(f => f.uses))];
 </div></section>
 <div class="plates" id="plates">
   {systems.map((f, i) => <article class="plate" id={f.key} data-uses={f.uses.join("|")} data-rooms={roomSets[i]}>
-    <Swatch finish={f.key} seed={11 + i * 7} photo={f.photo} alt={f.alt} sizes="(max-width: 800px) 100vw, 60vw" eager={i === 0} />
+    <Swatch finish={f.key} seed={11 + i * 7} photo={f.photo} alt={f.alt} sizes="(max-width: 800px) 100vw, 60vw" />
     <div class="pt"><h2>{f.name}</h2><p>{f.text}</p>
       <dl><div><dt>Best for</dt><dd>{f.uses.map((u, n) => <Fragment>{n > 0 && ", "}<span data-u={u}>{u}</span></Fragment>)}</dd></div><div><dt>Typical time</dt><dd>{f.lead}</dd></div></dl>
       <a class="btn" href={`/contact/?system=${f.key}`}>Ask about {inText(f.name)}</a></div>

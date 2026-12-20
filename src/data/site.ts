@@ -36,6 +36,14 @@ export const SITE = {
     photo: "hero.jpg",
     alt: "Empty hall with a dark, glossy floor reflecting the ceiling lights"
   },
+  /* Photo at the top of each page. focus = which part stays in view when it is cropped.
+     shade = how dark the photo goes behind the words, 0 to 1. Use less for a photo that is already dark */
+  heads: {
+    floors: { photo: "tile-lobbies.jpg", alt: "Grand lobby with a polished patterned floor", focus: "50% 100%", shade: 0.75 },
+    projects: { photo: "terrazzo.jpg", alt: "Black and white checkered floor, close up", focus: "50% 50%", shade: 1 },
+    about: { photo: "crew.jpg", alt: "Two workers in overalls pouring concrete onto a floor slab", focus: "50% 45%", shade: 0.9 },
+    contact: { photo: "epoxy-garages.jpg", alt: "White sports car on a glossy garage floor", focus: "50% 70%", shade: 0.8 }
+  },
   crew: { photo: "crew.jpg", alt: "Two workers in overalls pouring concrete onto a floor slab" },
   stats: [ { v: "85,000 m²", k: "Floor coated and laid" }, { v: "14", k: "Years laying floors" }, { v: "320+", k: "Projects finished" }, { v: "24", k: "Applicators and finishers" } ],
   finishes: [

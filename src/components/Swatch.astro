@@ -1,11 +1,11 @@
 ---
 import { drawSwatch } from "../lib/swatches";
 import { photoSet, WIDTHS } from "../lib/photos";
-interface Props { finish?: string; seed?: number; photo?: string; alt?: string; caption?: string; sizes?: string; eager?: boolean; on?: boolean; tall?: boolean }
+interface Props { finish?: string; seed?: number; photo?: string; alt?: string; caption?: string; sizes?: string; eager?: boolean; on?: boolean; tall?: boolean | number }
 const { finish = "", seed = 1, photo, alt = "", caption, sizes = "100vw", eager = false, on = false, tall = false } = Astro.props;
 const set = photo ? await photoSet(photo, WIDTHS) : null;
 // Phones get an upright crop of a full-screen photo instead of a wide one they mostly hide
-const upright = photo && tall ? await photoSet(photo, [480, 720, 960], 1.5) : null;
+const upright = photo && tall ? await photoSet(photo, [480, 780, 960], tall === true ? 1.5 : tall) : null;
 const img = set && { src: set.src, srcset: set.srcset, sizes, alt, loading: eager ? "eager" as const : "lazy" as const, fetchpriority: eager ? "high" as const : undefined };
 ---
 <div class:list={["sw", { on }]}>

@@ -1,0 +1,9 @@
+---
+import Swatch from "./Swatch.astro";
+interface Props { title: string; head: { photo: string; alt: string; focus?: string; shade?: number }; short?: boolean }
+const { title, head, short = false } = Astro.props;
+---
+<section class:list={["hero", "top", { short }]} style={`--focus:${head.focus ?? "50% 60%"};--shade:${head.shade ?? 1}`}>
+  <Swatch photo={head.photo} alt={head.alt} sizes="100vw" eager tall={1.25} />
+  <div class="wrap"><h1>{title}</h1><slot /></div>
+</section>
