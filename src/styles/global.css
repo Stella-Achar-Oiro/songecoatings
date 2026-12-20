@@ -45,18 +45,6 @@ a{color:inherit}
 #wipe.cover i{transform:scale(1.02)}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .note{font-size:13px;color:var(--mute);margin:20px 0 0}
-.ph{padding-bottom:clamp(20px,3vw,40px)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{min-height:42px;padding:0 15px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px "Archivo Variable",sans-serif;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.pj{grid-column:span 2;display:flex;flex-direction:column;gap:12px}
-.pj.big{grid-column:span 4;grid-row:span 2}
-.pj .sw{aspect-ratio:4/3}.pj.big .sw{aspect-ratio:auto;flex:1;min-height:340px}
-.pj dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0;font-size:14px;color:var(--mute)}
-.pj dl div{display:flex;gap:6px}.pj dt{color:var(--ink);font-weight:600}.pj dd{margin:0;white-space:nowrap}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pj,.pj.big{grid-column:span 1;grid-row:auto}.pj.big .sw{aspect-ratio:4/3;min-height:0}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}}
 form{display:grid;gap:14px;background:var(--pale);padding:clamp(20px,3vw,36px)}
 label{display:grid;gap:6px;font-size:14px;font-weight:600}
 input,textarea,select{font:16px "Archivo Variable",sans-serif;padding:12px;border:1.5px solid var(--field);background:var(--bg);color:var(--ink);min-height:46px}
@@ -145,7 +133,7 @@ footer .btn{background:var(--resInk);color:var(--res);border-color:var(--resInk)
 
 /* Floors */
 .pick{padding-block:clamp(36px,4.5vw,72px) clamp(28px,3vw,44px)}
-.pick h1,.unsure h2{font-size:clamp(44px,7.4vw,108px);line-height:.98;letter-spacing:-.022em}
+.pick h1,.unsure h2,.reg h1{font-size:clamp(44px,7.4vw,108px);line-height:.98;letter-spacing:-.022em}
 .uses{display:flex;flex-wrap:wrap;gap:4px clamp(16px,2.2vw,34px);margin:clamp(24px,3vw,40px) 0 0;max-width:1050px}
 .uses button{min-height:48px;padding:4px 0;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:500 clamp(26px,3.3vw,46px)/1.1 var(--serif);cursor:pointer;transition:color .2s}
 .uses button:hover{color:var(--ink)}
@@ -198,3 +186,23 @@ footer .btn{background:var(--resInk);color:var(--res);border-color:var(--resInk)
 .ct .in{display:grid;gap:14px;padding:6px 0 18px}
 @media(max-width:800px){.ct{grid-template-columns:1fr}.pair{grid-template-columns:1fr}
   .lines{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lines a,.lines a:last-child{flex-direction:column;align-items:flex-start;gap:2px;border:0;background:var(--res);color:var(--resInk);padding:14px 16px}.lines small{color:inherit;order:-1}.lines span{font-size:clamp(21px,6.2vw,28px)}}
+
+/* Projects: --m is one metre */
+.reg{padding-bottom:0}
+.draw{container-type:inline-size}
+.scale,.bar i{--m:min(10px,calc((100cqw - var(--gaps)*14px - 1px)/var(--across)))}
+.scale{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(20px,2.4vw,36px) 14px;margin:clamp(28px,4vw,56px) 0 0}
+.sq{display:block;width:calc(var(--side)*var(--m));text-decoration:none;transition:opacity .25s}
+.sq .sw{aspect-ratio:1;animation:lay .9s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--i)*110ms)}
+@keyframes lay{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.sq span{display:block;margin-top:8px;font:500 clamp(17px,1.7vw,24px)/1.1 var(--serif);white-space:nowrap}
+.picking .sq:not(.lit){opacity:.3}
+.bar{display:flex;align-items:center;gap:12px;margin:24px 0 0;font-size:14px;color:var(--mute)}
+.bar i{width:calc(10*var(--m));height:9px;border:1.5px solid var(--ink);border-top:0;flex:none}
+.rows{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:4px clamp(20px,4vw,64px);align-items:baseline;padding:clamp(18px,2.2vw,32px) 0;border-top:1px solid var(--line)}
+.rows h2{font-size:clamp(28px,3.6vw,52px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.rows li.lit h2,.rows li:target h2{transform:translateX(14px)}
+.rows p{margin:0}.rows small{display:block;font-size:15px;color:var(--mute)}.rows .yr{font:400 clamp(22px,2vw,28px)/1 var(--serif)}
+.rows .sw{grid-column:1/-1;aspect-ratio:16/9;margin-top:16px}
+@media(max-width:800px){.scale,.bar i{--m:1.03cqw}.scale{gap:22px 10px}.rows li{grid-template-columns:minmax(0,1fr) auto}.rows h2{grid-column:1/-1}}

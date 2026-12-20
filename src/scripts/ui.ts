@@ -117,18 +117,22 @@ document.addEventListener("astro:page-load", () => {
     }, { signal });
   }
 
-  /* Project filter */
-  const tabs = $("tabs");
+  /* Projects: filter by finish, and link each row to its square in the scale drawing */
+  const tabs = $("tabs"), drawing = $("scale");
+  const items = [...document.querySelectorAll<HTMLElement>("#scale [data-type], #rows [data-type]")];
   tabs?.addEventListener("click", e => {
     const b = (e.target as HTMLElement).closest("button");
     if (!b) return;
-    const t = b.dataset.t;
     tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    document.querySelectorAll<HTMLElement>("#grid .pj").forEach(p => {
-      p.hidden = t !== "all" && p.dataset.type !== t;
-      p.classList.toggle("big", t === "all" && p.dataset.big === "true");
-    });
+    items.forEach(p => { p.hidden = b.dataset.t !== "all" && p.dataset.type !== b.dataset.t; });
   }, { signal });
+  const light = (e: Event) => {
+    const id = (e.target as HTMLElement).closest<HTMLElement>("[data-p]")?.dataset.p;
+    const drawn = !!id && !!drawing!.querySelector(`[data-p="${id}"]`);
+    drawing!.classList.toggle("picking", drawn);
+    items.forEach(p => p.classList.toggle("lit", drawn && p.dataset.p === id));
+  };
+  if (drawing) for (const type of ["pointerover", "focusin"]) $("main")!.addEventListener(type, light, { signal });
 
   /* "Ask about epoxy" opens the form with epoxy, and the building, already chosen */
   const asked = new URLSearchParams(location.search);

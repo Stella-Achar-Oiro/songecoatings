@@ -1,11 +1,29 @@
 ---
 import Base from "../layouts/Base.astro";
 import Swatch from "../components/Swatch.astro";
-import { SITE, finishName } from "../data/site";
-const types = [...new Set(SITE.projects.map(p => p.type))];
+import { SITE, finishName, slug } from "../data/site";
+const projects = SITE.projects.map((p, i) => ({ ...p, id: slug(p.name), seed: 40 + i * 13 }));
+const drawn = projects.filter(p => p.area).sort((a, b) => b.area! - a.area!);
+/* Metres of floor, side by side, that one line of the drawing has to hold. Past 220 m it wraps instead of shrinking. */
+const across = Math.min(220, drawn.reduce((sum, p) => sum + Math.sqrt(p.area!), 0));
+const types = [...new Set(projects.map(p => p.type))];
 ---
-<Base title={`Projects | ${SITE.company.name}`} description="Floors by Songe Coatings, listed with the location, finish, area and year.">
-<section class="band ph"><div class="wrap head" style="margin-bottom:0"><div><h1>Projects</h1><p class="lede">Every floor listed with where it is, the finish, the area and when it was finished.</p>{!SITE.indexable && <p class="note">These are sample projects until the real ones are added.</p>}</div>
-  <div class="tabs" id="tabs" role="group" aria-label="Filter projects by finish"><button type="button" aria-pressed="true" data-t="all">All</button>{types.map(t => <button type="button" aria-pressed="false" data-t={t}>{finishName(t)}</button>)}</div></div></section>
-<section class="band" style="padding-top:0"><div class="wrap grid" id="grid">{SITE.projects.map((p, i) => <article class:list={["pj", { big: p.big }]} data-type={p.type} data-big={p.big}><Swatch finish={p.type} seed={40 + i * 13} photo={p.photo} alt={p.name} caption={p.name} /><div><h3>{p.name}</h3><dl><div><dt>Finish</dt><dd>{finishName(p.type)}</dd></div><div><dt>Where</dt><dd>{p.place}</dd></div><div><dt>Year</dt><dd>{p.year}</dd></div><div><dt>Scope</dt><dd>{p.scope}</dd></div></dl></div></article>)}</div></section>
+<Base title={`Projects | ${SITE.company.name}`} description="Floors by Songe Coatings in Nairobi, drawn to scale, with the location, finish, area and year.">
+<section class="band reg"><div class="wrap">
+  <h1>Every floor, drawn to scale</h1>
+  <p class="lede">Each square is one job, sized by its area. Choose one to see the details.</p>
+  {!SITE.indexable && <p class="note">These are sample projects until the real ones are added.</p>}
+  <div class="uses" id="tabs" role="group" aria-label="Filter projects by finish"><button type="button" aria-pressed="true" data-t="all">Everything</button>{types.map(t => <button type="button" aria-pressed="false" data-t={t}>{finishName(t)}</button>)}</div>
+  <div class="draw" style={`--across:${across.toFixed(2)};--gaps:${drawn.length - 1}`}>
+  <div class="scale" id="scale">{drawn.map((p, i) => <a class="sq" href={`#${p.id}`} data-p={p.id} data-type={p.type} data-area={p.area} style={`--side:${Math.sqrt(p.area!).toFixed(2)};--i:${i}`} aria-label={`${p.name}, ${p.area!.toLocaleString("en")} square metres`}><Swatch finish={p.type} seed={p.seed} photo={p.photo} sizes="400px" /><span>{p.area!.toLocaleString("en")} m²</span></a>)}</div>
+  <p class="bar"><i></i>10 metres{drawn.length < projects.length && ". Floors without a total area are in the list only."}</p></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <ul class="rows" id="rows">{projects.map(p => <li id={p.id} data-p={p.id} data-type={p.type}><h2>{p.name}</h2><p>{p.scope}<small>{finishName(p.type)}, {p.place}</small></p><span class="yr">{p.year}</span>{p.photo && <Swatch photo={p.photo} alt={`${p.name}, ${p.scope}`} sizes="(max-width: 1240px) 92vw, 1240px" />}</li>)}</ul>
+</div></section>
+<section class="band unsure"><div class="wrap">
+  <h2>How big is your floor?</h2>
+  <p class="lede">A rough figure is fine. We will measure it free of charge.</p>
+  <a class="btn" href="/contact/">{SITE.hero.cta}</a>
+</div></section>
 </Base>

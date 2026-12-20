@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Swatch from "../components/Swatch.astro";
 import Slab from "../components/Slab.astro";
-import { SITE, finishName } from "../data/site";
+import { SITE, finishName, slug } from "../data/site";
 ---
 <Base title={`${SITE.company.name} | Epoxy and resin floors in Nairobi`} description={SITE.hero.intro}>
 <script is:inline slot="head">
@@ -35,7 +35,7 @@ import { SITE, finishName } from "../data/site";
 </div></section>
 <section class="band recent"><div class="wrap">
   <div class="head"><h2>Recent floors</h2><a class="btn ghost" href="/projects/">All projects</a></div>
-  <div class="r3">{SITE.projects.slice(0, 3).map((p, i) => <a href="/projects/"><Swatch finish={p.type} seed={40 + i * 13} photo={p.photo} alt={p.name} sizes="(max-width: 800px) 92vw, 560px" /><h3>{p.name}</h3><p>{finishName(p.type)}, {p.year}</p></a>)}</div>
+  <div class="r3">{SITE.projects.slice(0, 3).map((p, i) => <a href={`/projects/#${slug(p.name)}`}><Swatch finish={p.type} seed={40 + i * 13} photo={p.photo} alt={p.name} sizes="(max-width: 800px) 92vw, 560px" /><h3>{p.name}</h3><p>{finishName(p.type)}, {p.year}</p></a>)}</div>
   <dl class="figs">{SITE.stats.map(s => <div><dt>{s.k.toLowerCase()}</dt><dd>{s.v}</dd></div>)}</dl>
   <p class="note">Figures, projects and quotes are samples, and photos are stock images, until replaced. The company name, founder and phone are real.</p>
 </div></section>

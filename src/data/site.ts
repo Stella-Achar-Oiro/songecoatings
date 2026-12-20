@@ -66,12 +66,12 @@ export const SITE = {
     }, photo: "https://images.unsplash.com/photo-1757742690834-aa581b9f53b2" }
   ],
   projects: [
-    { name: "Upper Hill Medical Centre", type: "epoxy", place: "Upper Hill", year: 2024, scope: "1,800 m² self-levelling epoxy", photo: "", big: true },
+    { name: "Upper Hill Medical Centre", area: 1800, type: "epoxy", place: "Upper Hill", year: 2024, scope: "1,800 m² self-levelling epoxy", photo: "" },
     { name: "Kilimani Townhouses", type: "tile", place: "Kilimani", year: 2023, scope: "12 units, 600×600 porcelain", photo: "" },
-    { name: "Enterprise Road Warehouse", type: "concrete", place: "Industrial Area", year: 2023, scope: "2,400 m² PU screed", photo: "" },
-    { name: "Ridgeview Academy Hall", type: "terrazzo", place: "Lavington", year: 2022, scope: "650 m² cast in situ", photo: "" },
-    { name: "Karen Residence", type: "timber", place: "Karen", year: 2024, scope: "Engineered oak, 210 m²", photo: "" },
-    { name: "Westlands Office Lobby", type: "tile", place: "Westlands", year: 2022, scope: "Large format, 380 m²", photo: "" }
+    { name: "Enterprise Road Warehouse", area: 2400, type: "concrete", place: "Industrial Area", year: 2023, scope: "2,400 m² PU screed", photo: "" },
+    { name: "Ridgeview Academy Hall", area: 650, type: "terrazzo", place: "Lavington", year: 2022, scope: "650 m² cast in situ", photo: "" },
+    { name: "Karen Residence", area: 210, type: "timber", place: "Karen", year: 2024, scope: "Engineered oak, 210 m²", photo: "" },
+    { name: "Westlands Office Lobby", area: 380, type: "tile", place: "Westlands", year: 2022, scope: "Large format, 380 m²", photo: "" }
   ],
   services: { intro: "We prepare the base and lay the finish, so one team answers for the whole floor from screed to sealant." },
   day: [
@@ -99,3 +99,6 @@ export const SITE = {
 };
 
 export const finishName = (key: string) => SITE.finishes.find(f => f.key === key)?.name ?? key;
+
+/* Address of a project on the Projects page, e.g. /projects/#karen-residence */
+export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
