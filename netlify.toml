@@ -1,0 +1,4 @@
+# Netlify publishes only the public/ folder. There is no build step.
+[build]
+  publish = "public"
+  command = ""

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1614">
+<title>Songe Coatings Template</title>
+<meta name="claude:search" content="A multi page website template for a floor coatings and flooring contractor, filled with marked sample content. Visitors move between Home, Floors, Projects, About and Contact pages with a tile wipe transition and smooth scrolling, browse drawn material swatches for tile, terrazzo, epoxy, concrete, timber and screed, and follow a one day install timeline. Headings are set in Garamond and the look borrows from an architect's drawing sheet. A content checklist mode shows the client which details and photos to send.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, executive and quiet, a firm that lets finished floors speak
+   IDEA a flooring sample book on an architect's drawing sheet: material swatches, plan, title block, red markup
+   PICTURE a floor plan with tiles part laid plus the floor build-up section; drawn swatches of each finish
+   COLOUR white sheet, ink, signature resin slate #1f3d38 in big fields and buttons, blueprint cobalt only for drawings, markup red for action
+   TYPE EB Garamond for display (client likes Garamond), Archivo for text and interface
+   LAYOUT nav and home hero always dark (resin black #0f1614), rest follows the device theme; pages routed by hash; title across the top, picture beneath; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#15181b,#e8ebef);--mute:light-dark(#5b6168,#aeb6bf);--line:light-dark(#d8dce1,#2a313a);--blue:light-dark(#1846c9,#6f95ff);--pale:light-dark(#eef2fc,#141c2c);--red:light-dark(#d7301c,#ff6a55);--res:light-dark(#1f3d38,#2b544c);--resInk:#eef1ec;--serif:"EB Garamond",Garamond,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.2vw,68px)}h2{font-size:clamp(30px,3.8vw,46px)}h3{font-weight:600;font-size:23px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:54ch;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:1.5px solid var(--res);background:var(--res);color:var(--resInk);font:600 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.sw{position:relative;overflow:hidden;background:var(--pale)}
+.sw>svg{position:absolute;inset:0;width:100%;height:100%}
+.sw>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sw .cap{position:absolute;left:10px;bottom:10px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;padding:4px 8px}
+html.anim .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+html.anim .rv.in{opacity:1;transform:none}
+[data-page]:not(.on){display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.swap [data-k]{outline:2px dashed var(--red);outline-offset:3px}
+.nav,.hero{--bg:#0f1614;--ink:#eef1ec;--mute:#b6bfbb;--line:#2a3431;--blue:#8aa9ff;--pale:rgba(138,169,255,.15);--red:#ff7f6b;color:var(--ink)}
+.hero{background:var(--bg)}
+.hero .btn:not(.ghost),.nav .btn{background:var(--ink);color:#0f1614;border-color:var(--ink)}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);transition:transform .4s}
+.nav.hide{transform:translateY(-100%)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-weight:600;font-size:25px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mk{width:22px;height:22px;flex:none}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.nav ul a{display:block;padding:8px 12px;text-decoration:none;font-weight:500;color:var(--mute);border-bottom:2px solid transparent}
+.nav ul a:hover{color:var(--ink)}.nav ul a[aria-current=page]{color:var(--ink);border-color:var(--blue)}
+.nav .tel{font-weight:700;white-space:nowrap;text-decoration:none}
+.nav .call{display:flex;gap:14px;align-items:center}
+.menu{display:none;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 14px Archivo;cursor:pointer}
+@media(max-width:480px){.logo{font-size:21px;gap:8px}.nav .call{gap:8px}#navWa{padding:0 12px;font-size:14px}.menu{padding:0 10px}}
+@media(max-width:860px){.menu{display:block}.nav ul{display:none;order:9;flex-basis:100%;flex-direction:column;margin:6px 0 0}.nav.open ul{display:flex}.nav .call{margin-left:auto}}
+#wipe{position:fixed;inset:0;z-index:50;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr);pointer-events:none}
+#wipe i{background:var(--blue);transform:scale(0);transition:transform .32s cubic-bezier(.6,0,.3,1);outline:1px solid var(--blue)}
+#wipe.cover i{transform:scale(1.02)}
+</style>
+<div id="wipe" aria-hidden="true"></div>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#home"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#3f7d71"/><path d="M6 24L24 6V13L13 24Z" fill="#fff" opacity=".35"/></svg><span id="navName" data-k="company.name"></span></a>
+  <ul id="links"><li><a href="#home">Home</a></li><li><a href="#floors">Floors</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="call"><a class="btn" id="navWa" data-k="contact.whatsapp">WhatsApp</a><button class="menu" id="menu" type="button" aria-expanded="false">Menu</button></div>
+</div></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div data-page="home">
+<style>
+.hero{padding-bottom:clamp(24px,3vw,44px)}
+#heroH{font-size:clamp(40px,5.6vw,74px)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-top:24px}
+.hrow .lede{margin:0;max-width:46ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.plan{position:relative;height:clamp(280px,34vw,420px);margin-top:clamp(32px,4vw,56px)}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.plan svg text{font:600 12px Archivo,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.stats{padding-block:clamp(32px,4vw,56px)}
+.sr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sr div{padding:0 clamp(14px,2vw,28px);border-left:1px solid var(--line);font-size:14px;color:var(--mute)}
+.sr div:first-child{padding-left:0;border-left:0}
+.sr b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1.05;color:var(--ink);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:20px 0 0}
+@media(max-width:860px){.plan{height:260px}}
+@media(max-width:700px){.sr{grid-template-columns:1fr 1fr;row-gap:24px}.sr div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:600px){.hero .lede{font-size:16px}}
+</style>
+<section class="band hero"><div class="wrap">
+  <h1 id="heroH" class="rv" data-k="hero.headline"></h1>
+  <div class="hrow rv"><p class="lede" id="heroP" data-k="hero.intro"></p>
+    <div class="ctas"><a class="btn" href="#contact" id="heroCta"></a><a class="btn ghost" href="#floors">See our systems</a></div></div>
+  <div class="plan rv" id="planBox" data-k="hero.photo"><svg id="elev" data-par=".05" role="img" aria-label="Floor plan of a kitchen being coated bay by bay and a section through the coating layers"></svg></div>
+</div></section>
+<section class="band stats"><div class="wrap">
+  <div class="sr rv" id="tb" data-k="stats"></div>
+  <p class="note">Figures, projects and quotes are samples, and photos are stock images, until replaced. The company name, founder and phone are real.</p>
+</div></section>
+
+<style>
+.book{background:var(--pale)}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.chip{flex:0 0 clamp(220px,24vw,290px);scroll-snap-align:start;text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.chip .sw{aspect-ratio:1;border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.chip:hover .sw{transform:translateY(-6px)}
+.chip h3{font-size:24px}.chip p{margin:0;color:var(--mute);font-size:15px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section class="band book"><div class="wrap">
+  <div class="head rv"><div><h2>The coatings book</h2><p class="lede">Six systems, each applied by our own crews. Pick one to see where it works best.</p></div><div class="arrows"><button type="button" id="prev" aria-label="Previous finish">←</button><button type="button" id="next" aria-label="Next finish">→</button></div></div>
+  <div class="strip rv" id="strip" data-k="finishes"></div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,2.5vw,32px)}
+.feat .side{display:grid;gap:clamp(18px,2.5vw,32px)}
+.fp{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.fp .sw{flex:1;min-height:220px}.feat>.fp .sw{min-height:clamp(320px,40vw,520px)}
+.fp .sw>svg{transform:scale(1.15);top:-8%;height:116%}
+.fp small{color:var(--mute);font-size:14px}
+@media(max-width:800px){.feat{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="head rv"><h2>Recent floors</h2><a class="btn ghost" href="#projects">All projects</a></div>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<style>
+.day{background:var(--res);color:var(--resInk)}
+.day h2{color:var(--resInk)}.day .lede{color:color-mix(in srgb,var(--resInk) 72%,transparent)}
+.hours{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid color-mix(in srgb,var(--resInk) 30%,transparent)}
+.hours li{padding:22px 18px 0 0;border-right:1px solid color-mix(in srgb,var(--resInk) 18%,transparent);margin-right:18px}
+.hours li:last-child{border:0}
+.hours b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.4vw,58px);line-height:1;white-space:nowrap}
+.hours h3{font-size:20px;margin:14px 0 6px;color:var(--resInk)}
+.hours p{margin:0;font-size:15px;color:color-mix(in srgb,var(--resInk) 72%,transparent)}
+@media(max-width:860px){.hours{grid-template-columns:1fr}.hours li{display:grid;grid-template-columns:6.2em 1fr;gap:0 16px;border-right:0;border-bottom:1px solid color-mix(in srgb,var(--resInk) 18%,transparent);padding:16px 0;margin:0}.hours h3{margin:2px 0 4px}.hours b{grid-row:span 2;font-size:40px}}
+</style>
+<section class="band day"><div class="wrap">
+  <div class="head rv"><div><h2>One floor, one day</h2><p class="lede">A typical 60 m² kitchen floor, from bare concrete to a primed and coated surface by evening.</p></div></div>
+  <ol class="hours" id="hours" data-k="day"></ol>
+</div></section>
+
+<style>
+.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:32px}
+.cta h2{max-width:20ch}
+</style>
+<section class="band"><div class="wrap cta rv"><h2>Have a floor in mind? We will measure it free of charge.</h2><a class="btn" href="#contact">Book a floor survey</a></div></section>
+</div>
+
+<!-- ================= FLOORS ================= -->
+<div data-page="floors">
+<style>
+.ph{padding-bottom:clamp(20px,3vw,40px)}
+.fin{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-bottom:clamp(40px,5vw,72px)}
+.fin .sw{aspect-ratio:4/3}
+.fins2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(20px,3vw,40px);border-top:1px solid var(--line);padding-top:clamp(40px,5vw,72px)}
+.fc .sw{aspect-ratio:3/2;margin-bottom:18px}.fc p{color:var(--mute);margin:8px 0 10px}.fc small{display:block;font-size:14px;color:var(--mute)}.fc small b{color:var(--ink)}.fc a{display:inline-block;margin-top:10px;font-weight:600}
+.fin dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:22px 0 0;font-size:15px}
+.fin dt{font-weight:600}.fin dd{margin:0;color:var(--mute)}
+@media(max-width:800px){.fin,.fins2{grid-template-columns:1fr}}
+</style>
+<section class="band ph"><div class="wrap rv"><h1>Coatings and floors</h1><p class="lede" id="svcIntro" data-k="services.intro"></p></div></section>
+<section class="band" style="padding-top:0"><div class="wrap" id="fins" data-k="finishes"></div></section>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<div data-page="projects">
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:42px;padding:0 15px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.pj{grid-column:span 2;display:flex;flex-direction:column;gap:12px}
+.pj.big{grid-column:span 4;grid-row:span 2}
+.pj .sw{aspect-ratio:4/3}.pj.big .sw{aspect-ratio:auto;flex:1;min-height:340px}
+.pj dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0;font-size:14px;color:var(--mute)}
+.pj dl div{display:flex;gap:6px}.pj dt{color:var(--ink);font-weight:600}.pj dd{margin:0;white-space:nowrap}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pj,.pj.big{grid-column:span 1;grid-row:auto}.pj.big .sw{aspect-ratio:4/3;min-height:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band ph"><div class="wrap head rv" style="margin:0"><div><h1>Projects</h1><p class="lede">Every floor listed with where it is, the finish, the area and when it was finished.</p></div><div class="tabs" id="tabs" role="group" aria-label="Filter projects by finish"></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap grid" id="grid" data-k="projects"></div></section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div data-page="about">
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:stretch}
+.ab .sw{min-height:420px}
+.ab blockquote{margin:24px 0;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1.4}
+.sig{font-weight:700}.sig span{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.who{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.who ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.who li{border:1px solid var(--line);padding:6px 12px;font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.steps li{position:sticky;background:var(--bg);border:1.5px solid var(--ink);padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:baseline}
+.steps b{grid-row:span 2;font-family:var(--serif);font-size:clamp(44px,5vw,64px);font-weight:400;line-height:.9;color:light-dark(var(--res),#8fc4b8)}
+.steps p{margin:0;color:var(--mute)}
+@media(max-width:800px){.ab{grid-template-columns:1fr}.ab .sw{min-height:280px}}
+</style>
+<section class="band"><div class="wrap ab">
+  <div class="sw rv" id="founderPhoto" data-k="about.photo"></div>
+  <div class="rv"><h1 id="aboutH" data-k="about.headline" style="font-size:clamp(36px,4.6vw,58px)"></h1>
+    <blockquote id="aboutQ" data-k="about.note"></blockquote><div class="sig" id="aboutSig" data-k="about.founder"></div>
+    <div class="who"><h3>Who we lay floors for</h3><ul id="who" data-k="about.clients"></ul></div></div>
+</div></section>
+<section class="band" style="background:var(--pale)"><div class="wrap">
+  <div class="head rv"><div><h2>How every job runs</h2><p class="lede">Same five stages on every floor, from the first moisture test to the care sheet.</p></div></div>
+  <ol class="steps" id="steps" data-k="process"></ol>
+</div></section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div data-page="contact">
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}
+.ct dl{margin:28px 0 0;display:grid;gap:18px}
+.ct dt{font-size:13px;color:var(--mute)}.ct dd{margin:2px 0 0;font-size:19px;font-weight:600}
+.ct dd a{text-decoration:none;white-space:nowrap}
+form{display:grid;gap:14px;background:var(--pale);padding:clamp(20px,3vw,36px)}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,textarea,select{font:16px Archivo,sans-serif;padding:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:120px;resize:vertical}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ok{font-size:15px;min-height:1.6em;margin:0}
+@media(max-width:800px){.ct{grid-template-columns:1fr}.pair{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap ct">
+  <div class="rv"><h1>Tell us about your floor</h1><p class="lede">We reply the same working day and measure in person before we quote.</p><dl id="cdl" data-k="contact"></dl></div>
+  <form id="f" novalidate class="rv">
+    <div class="pair"><label for="fn">Your name<input id="fn" required autocomplete="name"></label><label for="fp">Phone<input id="fp" type="tel" required autocomplete="tel"></label></div>
+    <div class="pair"><label for="ft">System<select id="ft"></select></label><label for="fa">Area in m²<input id="fa" inputmode="numeric" placeholder="About 40"></label></div>
+    <label for="fl">Site location<input id="fl" placeholder="Estate or street"></label>
+    <label for="fm">Anything else<textarea id="fm" placeholder="Rooms, current base (bare slab, old tiles), when you need it done"></textarea></label>
+    <button class="btn" type="submit" style="justify-self:start">Send enquiry</button>
+    <p id="ok" role="status"></p>
+  </form>
+</div></section>
+</div>
+
+<style>
+.need{display:none;border-top:3px solid var(--red)}
+body.swap .need{display:block}
+.need table{width:100%;border-collapse:collapse;font-size:15px}
+.need th,.need td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.need td:first-child{font-weight:600;white-space:nowrap;color:var(--red)}
+footer{background:var(--res);color:var(--resInk);padding:clamp(48px,6vw,88px) max(5vw,16px) 28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+.fgrid h4{margin:0 0 10px;font-size:14px;font-weight:600;opacity:.7}
+.fgrid p,.fgrid nav{margin:0;display:grid;gap:6px;font-size:16px}
+.fgrid a{text-decoration:none;overflow-wrap:anywhere}.fgrid a:hover{text-decoration:underline}
+.wm{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1}
+.fbig{display:block;font-family:var(--serif);font-size:clamp(36px,4.6vw,58px);line-height:1.1;margin:18px 0 18px;white-space:nowrap;text-decoration:none}
+footer .btn{background:var(--resInk);color:var(--res);border-color:var(--resInk)}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:clamp(40px,5vw,64px);padding-top:20px;border-top:1px solid color-mix(in srgb,var(--resInk) 22%,transparent);font-size:14px;opacity:.85}
+#swapBtn{min-height:44px;padding:0 16px;border:1.5px dashed #ffc2b8;background:transparent;color:#ffc2b8;font:600 14px Archivo,sans-serif;cursor:pointer}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+</style>
+<section class="band need" id="need"><div class="wrap">
+  <h2>What we need from you</h2>
+  <p class="lede">Everything outlined in red dashes, on every page, is a slot for your real content. Send the items below and they replace the samples.</p>
+  <div style="overflow-x:auto;margin-top:20px"><table><thead><tr><th>Slot</th><th>What to send</th><th>Sample now</th></tr></thead><tbody id="needRows"></tbody></table></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><span class="wm" id="fName"></span><a class="fbig" id="fTel"></a><a class="btn" id="fWa">Chat on WhatsApp</a></div>
+    <div><h4>Visit</h4><p><span id="fAddr"></span><span id="fHours"></span></p></div>
+    <div><h4>Write</h4><p><a id="fMail"></a></p></div>
+    <div><h4>Pages</h4><nav><a href="#floors">Floors</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div>
+  </div>
+  <div class="fbot"><span id="foot"></span><button id="swapBtn" type="button" aria-pressed="false">Show content checklist</button></div>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+/* ======= SWAP EVERYTHING HERE. Every page reads only from this object. ======= */
+/* Stand-in stock photos, Unsplash License. Not Songe work: replace with real floors, and never use them as projects.
+     hero: Julia Taubitz, https://unsplash.com/photos/empty-modern-exhibition-hall-with-reflective-floor-and-lights-l2KIgTXDCxY
+     epoxy: Ricardo Gomez Angel, https://unsplash.com/photos/commercial-kitchen-with-stainless-steel-equipment-rO6709B116E
+     concrete: Craftsman Concrete Floors, https://unsplash.com/photos/spacious-empty-warehouse-interior-with-polished-concrete-floor-hnMqVv0EkRc
+     screed: Mitch Harris, https://unsplash.com/photos/a-close-up-view-of-a-gray-marble-floor-cPZ21gvclO8
+     terrazzo: Tsuyoshi Kozu, https://unsplash.com/photos/black-and-white-checkered-floor-tiles-pattern-MlwjEewV86s
+     tile: Tile Merchant Ireland, https://unsplash.com/photos/three-chairs-sitting-on-a-marble-floor-in-a-room-v9oBtvRCKHk
+     timber: Christian Lue, https://unsplash.com/photos/empty-room-with-wooden-floor-and-large-window-4YhNRgL59Fc */
+const SITE = {
+  company: { name: "Songe Coatings", initial: "S", reg: "NCA specialist", regLabel: "Registration", since: 2012, town: "Nairobi" },
+  hero: {
+    headline: "Seamless epoxy and resin floors across Nairobi since 2012",
+    intro: "Epoxy, polyurethane and resin floors for hospitals, kitchens, warehouses and homes. Every slab is ground and tested before we coat.",
+    cta: "Book a floor survey",
+    photo: "https://images.unsplash.com/photo-1774021793488-f2902f8e1321?auto=format&fit=crop&w=2000&q=75" /* stock; empty shows the plan drawing */
+  },
+  stats: [ { v: "85,000 m²", k: "Floor coated and laid" }, { v: "14", k: "Years laying floors" }, { v: "320+", k: "Projects finished" }, { v: "24", k: "Applicators and finishers" } ],
+  finishes: [
+    { key: "epoxy", name: "Epoxy floor coatings", text: "Self-levelling and roller applied epoxy systems that are seamless, hygienic and wipe clean.", best: "Hospitals, labs, kitchens, garages", lead: "3 to 5 days", photo: "https://images.unsplash.com/photo-1589109807644-924edf14ee09?auto=format&fit=crop&w=1200&q=75" },
+    { key: "concrete", name: "Industrial coatings", text: "Heavy duty polyurethane and epoxy screeds for forklifts, chemicals and constant traffic.", best: "Warehouses, factories", lead: "1 to 2 weeks", photo: "https://images.unsplash.com/photo-1772300704502-410f0fbd43bb?auto=format&fit=crop&w=1200&q=75" },
+    { key: "screed", name: "Surface preparation", text: "Diamond grinding, crack and joint repair and levelling screeds, so the coating bonds for good.", best: "Every coated floor", lead: "From 1 day", photo: "https://images.unsplash.com/photo-1515895309288-a3815ab7cf81?auto=format&fit=crop&w=1200&q=75" },
+    { key: "terrazzo", name: "Terrazzo", text: "Cast in situ and resin terrazzo, ground and polished on site.", best: "Halls, lobbies, stairs", lead: "2 to 4 weeks", photo: "https://images.unsplash.com/photo-1764670281751-8b7874d2d85f?auto=format&fit=crop&w=1200&q=75" },
+    { key: "tile", name: "Tile", text: "Porcelain, ceramic and large format tiles, laid to setting out lines with levelling clips.", best: "Homes, offices, lobbies", lead: "1 to 2 days per room", photo: "https://images.unsplash.com/photo-1706629503586-2731f65587ae?auto=format&fit=crop&w=1200&q=75" },
+    { key: "timber", name: "Timber and SPC", text: "Engineered wood, laminate and SPC click floors over a levelled base.", best: "Homes, hotels, offices", lead: "2 to 4 days per floor", photo: "https://images.unsplash.com/photo-1757742690834-aa581b9f53b2?auto=format&fit=crop&w=1200&q=75" }
+  ],
+  projects: [
+    { name: "Upper Hill Medical Centre", type: "epoxy", place: "Upper Hill", year: 2024, scope: "1,800 m² self-levelling epoxy", photo: "", big: true },
+    { name: "Kilimani Townhouses", type: "tile", place: "Kilimani", year: 2023, scope: "12 units, 600×600 porcelain", photo: "" },
+    { name: "Enterprise Road Warehouse", type: "concrete", place: "Industrial Area", year: 2023, scope: "2,400 m² PU screed", photo: "" },
+    { name: "Ridgeview Academy Hall", type: "terrazzo", place: "Lavington", year: 2022, scope: "650 m² cast in situ", photo: "" },
+    { name: "Karen Residence", type: "timber", place: "Karen", year: 2024, scope: "Engineered oak, 210 m²", photo: "" },
+    { name: "Westlands Office Lobby", type: "tile", place: "Westlands", year: 2022, scope: "Large format, 380 m²", photo: "" }
+  ],
+  services: { intro: "We prepare the base and lay the finish, so one team answers for the whole floor from screed to sealant." },
+  day: [
+    { t: "7:30", name: "Test and mask", text: "Moisture and hardness tested, walls and drains masked." },
+    { t: "8:30", name: "Diamond grind", text: "Laitance ground off with dust extraction, so the coating can grip." },
+    { t: "11:00", name: "Repair", text: "Cracks and joints filled, the floor vacuumed clean." },
+    { t: "1:00", name: "Prime", text: "Primer rolled in and left to tack before the body coat." },
+    { t: "4:00", name: "Body coat", text: "Self-levelling coat spread and spiked. Topcoat follows next morning." }
+  ],
+  process: [
+    { name: "Survey", text: "We measure, check levels and test the screed for moisture." },
+    { name: "Samples and quote", text: "You see the finish on your site and get a price per m²." },
+    { name: "Preparation", text: "Screed, levelling and curing until the base is ready." },
+    { name: "Laying", text: "Set out from the centre lines so cuts fall where they hide." },
+    { name: "Seal and handover", text: "Grout, seal, clean and a care sheet for the finish." }
+  ],
+  about: {
+    headline: "We judge every job by how the floor looks in five years",
+    note: "A floor is the one finish everyone walks on every day. I started as a tiler, and I still check the levels myself before any tile goes down, because a good finish cannot hide a bad base.",
+    founder: "Ngeso Henry", role: "Founder and Lead Contractor", photo: "",
+    clients: ["Main contractors", "Hospitals and clinics", "Schools", "Hotels", "Property developers", "Homeowners"]
+  },
+  contact: { phone: "0724 790 193", whatsapp: "254724790193", email: "info@songecoatings.co.ke", address: "Mombasa Road, Nairobi", hours: "Mon to Sat, 7:30 to 17:30" }
+};
+/* ============================================================================ */
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const C = SITE.company, K = SITE.contact, A = SITE.about;
+const FIN = Object.fromEntries(SITE.finishes.map(f => [f.key, f]));
+const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (motion) document.documentElement.classList.add("anim");
+
+/* Drawn material swatches, one per finish */
+const rnd = seed => { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+let gid = 0;
+const SW = {
+  tile(r) { let o = `<rect width="200" height="200" fill="#b9b5ad"/>`; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const l = 86 + r() * 6; o += `<rect x="${x * 50 + 1.5}" y="${y * 50 + 1.5}" width="47" height="47" fill="hsl(36 8% ${l - 6}%)"/>`; } for (let k = 0; k < 7; k++) { const x = r() * 200, y = r() * 200; o += `<path d="M${x} ${y}q${30 + r() * 40} ${r() * 30 - 15} ${60 + r() * 60} ${r() * 40 - 20}" stroke="#8f887d" stroke-width="${.5 + r() * .8}" fill="none" opacity=".6"/>`; } return o + `<path d="M0 200L200 0" stroke="#fff" stroke-opacity=".3" stroke-width="44"/><path d="M0 150L150 0" stroke="#fff" stroke-opacity=".15" stroke-width="10"/>`; },
+  terrazzo(r) { let o = `<rect width="200" height="200" fill="#ebe6dd"/>`; const cs = ["#8c8a86", "#3d3b38", "#c9b79c", "#a14b32", "#ffffff"]; for (let i = 0; i < 170; i++) { const x = r() * 200, y = r() * 200, s = 1.5 + r() * 6, a = r() * 6.28; o += `<polygon points="${[0, 1, 2, 3].map(k => `${x + Math.cos(a + k * 1.7) * s * (0.6 + r() * .6)},${y + Math.sin(a + k * 1.7) * s * (0.6 + r() * .6)}`).join(" ")}" fill="${cs[Math.floor(r() * cs.length)]}"/>`; } return o + `<path d="M0 200L200 0" stroke="#fff" stroke-opacity=".2" stroke-width="54"/>`; },
+  epoxy() { const a = "ge" + (++gid), b = "gr" + gid; return `<defs><linearGradient id="${a}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d655d"/><stop offset="1" stop-color="#122a26"/></linearGradient><linearGradient id="${b}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="200" height="200" fill="url(#${a})"/>${[22, 76, 130].map(x => `<path d="M${x} 0h38l-16 160h-38z" fill="url(#${b})" opacity=".5"/>`).join("")}<path d="M0 166Q100 148 200 170" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" fill="none"/><path d="M0 120L200 40" stroke="#fff" stroke-opacity=".08" stroke-width="26"/>`; },
+  concrete(r) { let o = `<rect width="200" height="200" fill="#a9a8a4"/>`; for (let i = 0; i < 380; i++) o += `<circle cx="${r() * 200}" cy="${r() * 200}" r="${.4 + r() * 1.3}" fill="${r() > .5 ? "#7d7c78" : "#c9c8c4"}"/>`; return o + `<path d="M0 120 C60 110 120 140 200 118" stroke="#8f8e8a" stroke-width=".8" fill="none"/><path d="M-20 200L180 0" stroke="#fff" stroke-opacity=".16" stroke-width="60"/>`; },
+  timber(r) { let o = ""; for (let y = 0; y < 8; y++) { const off = r() * 120; for (let x = -off; x < 200; x += 120) { const h = 26 + r() * 10, l = 38 + r() * 12; o += `<rect x="${x}" y="${y * 25}" width="119" height="24.5" fill="hsl(${h} 42% ${l}%)"/>`; for (let g = 0; g < 4; g++) o += `<path d="M${x} ${y * 25 + 4 + g * 5 + r() * 2} q60 ${r() * 6 - 3} 119 0" stroke="hsl(${h} 40% ${l - 9}%)" stroke-width=".7" fill="none"/>`; } } return o; },
+  screed(r) { let o = `<rect width="200" height="200" fill="#c2b8a6"/>`; for (let i = 0; i < 14; i++) o += `<path d="M${r() * 200 - 60} ${r() * 200} a70 70 0 0 1 120 0" stroke="#d6cdbd" stroke-width="${2 + r() * 5}" fill="none" opacity=".7"/>`; return o; }
+};
+const swatch = (key, seed, label, photo) => photo
+  ? `<img src="${esc(photo)}" alt="${esc(label)}" loading="lazy">`
+  : `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SW[key] ? SW[key](rnd(seed)) : ""}</svg>${label ? `<span class="cap">Photo · ${esc(label)}</span>` : ""}`;
+
+/* Shared chrome */
+document.title = C.name;
+$("navName").textContent = C.name;
+const tel = "tel:" + K.phone.replace(/\s/g, ""), wa = "https://wa.me/" + K.whatsapp;
+$("navWa").href = wa;
+$("fName").textContent = C.name; $("fTel").textContent = K.phone; $("fTel").href = tel; $("fWa").href = wa; $("fAddr").textContent = K.address; $("fHours").textContent = K.hours; $("fMail").textContent = K.email; $("fMail").href = "mailto:" + K.email;
+$("foot").textContent = `© ${new Date().getFullYear()} ${C.name} · ${C.regLabel} ${C.reg} · ${K.address}`;
+
+/* Home */
+$("heroH").textContent = SITE.hero.headline; $("heroP").textContent = SITE.hero.intro; $("heroCta").textContent = SITE.hero.cta;
+$("tb").innerHTML = SITE.stats.map(s => `<div><b>${esc(s.v)}</b>${esc(s.k)}</div>`).join("");
+if (SITE.hero.photo) $("planBox").innerHTML = `<div class="sw" style="position:absolute;inset:0">${swatch("", 0, "", SITE.hero.photo).replace('loading="lazy"', 'fetchpriority="high"')}</div>`;
+$("strip").innerHTML = SITE.finishes.map((f, i) => `<a class="chip" href="#floors"><div class="sw">${swatch(f.key, 11 + i * 7, "", f.photo)}</div><h3>${esc(f.name)}</h3><p>${esc(f.best)}</p></a>`).join("");
+const step = d => { const st = $("strip"); st.scrollBy({ left: d * (st.firstElementChild?.offsetWidth + 18 || 300), behavior: motion ? "smooth" : "auto" }); };
+$("prev").addEventListener("click", () => step(-1)); $("next").addEventListener("click", () => step(1));
+$("strip").addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+const fcard = (p, i) => `<a class="fp rv" href="#projects"><div class="sw">${swatch(p.type, 40 + i * 13, p.name, p.photo).replace("<svg", '<svg data-par=".08"')}</div><div><h3>${esc(p.name)}</h3><small>${esc(FIN[p.type]?.name || p.type)} · ${esc(p.place)} · ${esc(p.year)}</small></div></a>`;
+const [f0, ...fr] = SITE.projects;
+$("feat").innerHTML = fcard(f0, 0) + `<div class="side">${fr.slice(0, 2).map((p, i) => fcard(p, i + 1)).join("")}</div>`;
+$("hours").innerHTML = SITE.day.map(d => `<li class="rv"><b>${esc(d.t)}</b><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p></li>`).join("");
+
+/* Floors */
+$("svcIntro").textContent = SITE.services.intro;
+const recent = f => SITE.projects.filter(p => p.type === f.key).map(p => p.name).join(", ") || "Ask us for references";
+const [lead, ...restF] = SITE.finishes;
+$("fins").innerHTML = `<article class="fin rv"><div class="sw">${swatch(lead.key, 11, lead.photo ? lead.name : "", lead.photo)}</div><div><h2>${esc(lead.name)}</h2><p class="lede">${esc(lead.text)}</p><dl><dt>Best for</dt><dd>${esc(lead.best)}</dd><dt>Typical time</dt><dd>${esc(lead.lead)}</dd><dt>Recent</dt><dd>${esc(recent(lead))}</dd></dl><p><a class="btn" href="#contact" style="margin-top:20px">Ask about ${esc(lead.name.toLowerCase())}</a></p></div></article>
+<div class="fins2">${restF.map((f, i) => `<article class="fc rv"><div class="sw">${swatch(f.key, 18 + i * 7, f.photo ? f.name : "", f.photo)}</div><h3>${esc(f.name)}</h3><p>${esc(f.text)}</p><small><b>Best for</b> ${esc(f.best)} · <b>Time</b> ${esc(f.lead)}</small><a href="#contact">Ask about ${esc(f.name.toLowerCase())} →</a></article>`).join("")}</div>`;
+
+/* Projects */
+const types = ["all", ...new Set(SITE.projects.map(p => p.type))];
+let cur = "all";
+const renderProjects = () => {
+  $("tabs").innerHTML = types.map(t => `<button type="button" aria-pressed="${t === cur}" data-t="${esc(t)}">${t === "all" ? "All" : esc(FIN[t]?.name || t)}</button>`).join("");
+  $("grid").innerHTML = SITE.projects.filter(p => cur === "all" || p.type === cur).map((p, i) => `<article class="pj${p.big && cur === "all" ? " big" : ""}"><div class="sw">${swatch(p.type, 40 + i * 13, p.name, p.photo)}</div><div><h3>${esc(p.name)}</h3><dl><div><dt>Finish</dt><dd>${esc(FIN[p.type]?.name || p.type)}</dd></div><div><dt>Where</dt><dd>${esc(p.place)}</dd></div><div><dt>Year</dt><dd>${esc(p.year)}</dd></div><div><dt>Scope</dt><dd>${esc(p.scope)}</dd></div></dl></div></article>`).join("");
+};
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cur = b.dataset.t; renderProjects(); });
+renderProjects();
+
+/* About */
+$("founderPhoto").innerHTML = A.photo ? swatch("", 0, A.founder, A.photo) : `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="200" fill="var(--pale)"/>${Array.from({ length: 30 }, (_, i) => `<line x1="${i * 14 - 200}" y1="200" x2="${i * 14}" y2="0" stroke="var(--blue)" stroke-opacity=".2"/>`).join("")}</svg><span class="cap">Photo · ${esc(A.founder)} on site</span>`;
+$("aboutH").textContent = A.headline; $("aboutQ").textContent = "“" + A.note + "”";
+$("aboutSig").innerHTML = `${esc(A.founder)}<span>${esc(A.role)}</span>`;
+$("who").innerHTML = A.clients.map(c => `<li>${esc(c)}</li>`).join("");
+$("steps").innerHTML = SITE.process.map((s, i) => `<li style="top:${90 + i * 16}px"><b>${i + 1}</b><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join("");
+
+/* Contact */
+$("cdl").innerHTML = `<div><dt>Call</dt><dd><a href="${esc(tel)}">${esc(K.phone)}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="${esc(wa)}">Chat with us</a></dd></div><div><dt>Email</dt><dd><a href="mailto:${esc(K.email)}">${esc(K.email)}</a></dd></div><div><dt>Showroom</dt><dd>${esc(K.address)}</dd></div><div><dt>Hours</dt><dd>${esc(K.hours)}</dd></div>`;
+$("ft").innerHTML = SITE.finishes.map(f => `<option>${esc(f.name)}</option>`).join("") + "<option>Not sure yet</option>";
+$("f").addEventListener("submit", e => { e.preventDefault(); const ok = $("fn").value.trim() && $("fp").value.trim(); $("ok").textContent = ok ? "Enquiry captured. On the live site this goes straight to the office email and WhatsApp." : "Please add your name and phone so we can call you back."; });
+
+/* Checklist */
+const NEED = [
+  ["Company", "Registered name, logo file, NCA or other registration, year started, brands you are approved to install", C.name],
+  ["Headline", "One sentence only you can say: which floors you lay, where, since when", SITE.hero.headline],
+  ["Logo", "Logo file if you have one; otherwise we use the wordmark shown", "Wordmark"],
+  ["Hero photo", "Your best finished floor, landscape, low angle, daylight, room empty", "Stock photo"],
+  ["Numbers", "Total m² laid, years, projects finished, team size", SITE.stats.map(s => s.v).join(", ")],
+  ["Finishes", "Which finishes you lay, who each suits, typical time, one close-up photo each", SITE.finishes.length + " stock photos"],
+  ["Projects", "6 to 12 floors. For each, building name, finish, location, year, area in m², 2 to 5 photos", SITE.projects.length + " sample projects"],
+  ["One day", "How a normal room install runs, by the clock", SITE.day.length + " sample steps"],
+  ["Process", "How you run a job, in your own words", SITE.process.length + " sample stages"],
+  ["Founder", "Title, a photo on site, two sentences in your own words on why you started (the quote now is a placeholder)", A.founder + ", placeholder quote"],
+  ["Contact", "Confirm WhatsApp is on the same number, plus email, showroom or office address, hours", K.phone + " set"]
+];
+$("needRows").innerHTML = NEED.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+$("swapBtn").addEventListener("click", e => { const on = document.body.classList.toggle("swap"); e.currentTarget.setAttribute("aria-pressed", on); e.currentTarget.textContent = on ? "Hide content checklist" : "Show content checklist"; if (on) $("need").scrollIntoView(); });
+
+/* Smooth scroll */
+let lenis = null;
+try { if (motion && typeof Lenis === "function") { lenis = new Lenis({ lerp: .09, smoothWheel: true }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); } } catch (e) { lenis = null; }
+const toTop = () => { if (lenis) lenis.scrollTo(0, { immediate: true }); else window.scrollTo(0, 0); };
+
+/* Reveal on scroll and parallax */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+const watch = () => document.querySelectorAll("[data-page].on .rv:not(.in)").forEach(el => io.observe(el));
+const par = () => { if (!motion) return; const vh = innerHeight; document.querySelectorAll("[data-page].on [data-par]").forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; el.style.transform = `translateY(${((r.top + r.height / 2) - vh / 2) * -parseFloat(el.dataset.par)}px)`; }); };
+let lastY = 0;
+const onScroll = () => { par(); const y = scrollY; $("nav").classList.toggle("hide", motion && y > lastY && y > 300); lastY = y; };
+if (lenis) lenis.on("scroll", onScroll); else addEventListener("scroll", onScroll, { passive: true });
+
+/* Pages and the tile wipe */
+const PAGES = ["home", "floors", "projects", "about", "contact"];
+$("wipe").innerHTML = Array.from({ length: 48 }, (_, i) => `<i style="transition-delay:${((i % 8) + Math.floor(i / 8)) * 22}ms"></i>`).join("");
+const show = p => {
+  document.querySelectorAll("[data-page]").forEach(el => el.classList.toggle("on", el.dataset.page === p));
+  document.querySelectorAll("#links a").forEach(a => a.removeAttribute("aria-current"));
+  document.querySelectorAll("#links a").forEach(a => { if (a.getAttribute("href") === "#" + p) a.setAttribute("aria-current", "page"); });
+  $("nav").classList.remove("open", "hide"); $("menu").setAttribute("aria-expanded", "false");
+  toTop(); watch(); par();
+};
+let page = null, busy = false;
+const route = () => {
+  const h = location.hash.slice(1);
+  if (h === "checklist") { if (!document.body.classList.contains("swap")) $("swapBtn").click(); if (!page) show(page = "home"); return; }
+  const p = PAGES.includes(h) ? h : "home";
+  if (p === page) { toTop(); return; }
+  if (!page || !motion || busy) { page = p; show(p); return; }
+  busy = true; page = p; $("wipe").classList.add("cover");
+  setTimeout(() => { show(p); $("wipe").classList.remove("cover"); setTimeout(() => busy = false, 500); }, 560);
+};
+addEventListener("hashchange", route);
+$("menu").addEventListener("click", () => { const o = $("nav").classList.toggle("open"); $("menu").setAttribute("aria-expanded", o); });
+
+const s = $("elev");
+const draw = () => {
+  if (!s.isConnected) return;
+  const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
+  const sec = W >= 900, t = 10, y0 = 8, g = H - 12;
+  const x0 = W * (sec ? .06 : .05), rw = sec ? W * .56 : W * .9 - 10, rh = g - y0;
+  const cols = sec ? 14 : (W < 560 ? 8 : 11), ts = (rw - 2 * t) / cols, rows = Math.floor((rh - 2 * t) / ts);
+  const ix = x0 + t, iy = y0 + t, iw = rw - 2 * t, ih = rows * ts;
+  let o = `<g fill="none" stroke="var(--blue)" stroke-width="1">`;
+  o += `<rect x="${x0}" y="${y0}" width="${rw}" height="${ih + 2 * t}" stroke="var(--ink)" stroke-width="2"/><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" stroke="var(--ink)" stroke-width="1.4"/>`;
+  for (let k = -ih; k < rw + ih; k += 9) { o += `<line x1="${x0 + k}" y1="${y0}" x2="${x0 + k + t}" y2="${y0 + t}" stroke="var(--ink)" stroke-opacity=".5"/><line x1="${x0 + k}" y1="${iy + ih}" x2="${x0 + k + t}" y2="${iy + ih + t}" stroke="var(--ink)" stroke-opacity=".5"/>`; }
+  for (let r = 0; r < rows; r++) {
+    const laid = Math.round(cols * .55) + (r % 3) - (r > rows / 2 ? 1 : 0);
+    for (let c = 0; c < cols; c++) {
+      const x = ix + c * ts, y = iy + r * ts;
+      o += c < laid ? `<rect x="${x + 1}" y="${y + 1}" width="${ts - 2}" height="${ts - 2}" fill="var(--pale)" stroke-width="1.2"/>` : `<rect x="${x}" y="${y}" width="${ts}" height="${ts}" stroke-dasharray="3 4" stroke-opacity=".45"/>`;
+    }
+  }
+  const mx = ix + iw / 2, my = iy + ih / 2;
+  o += `<line x1="${ix}" y1="${my}" x2="${ix + iw}" y2="${my}" stroke="var(--red)" stroke-dasharray="14 6"/><line x1="${mx}" y1="${iy}" x2="${mx}" y2="${iy + ih}" stroke="var(--red)" stroke-dasharray="14 6"/>`;
+  const dw = ts * 1.6, dx = ix + iw - dw - ts, dy = iy + ih + t;
+  o += `<line x1="${dx}" y1="${dy - t}" x2="${dx + dw}" y2="${dy - t}" stroke="var(--bg)" stroke-width="${t + 3}" transform="translate(0,${t / 2})"/><path d="M${dx},${dy - t} L${dx},${dy - t - dw} A${dw},${dw} 0 0 1 ${dx + dw},${dy - t}" stroke="var(--ink)"/>`;
+  const cr = Math.min(46, ts * 1.6), cxr = ix + (Math.round(cols * .55) + .5) * ts, cyr = iy + ts * 1.5;
+  let cloud = ""; for (let a = 0; a < 12; a++) { const t1 = a / 12 * Math.PI * 2, t2 = (a + 1) / 12 * Math.PI * 2; cloud += `${a ? "" : `M${cxr + cr * Math.cos(t1)},${cyr + cr * .75 * Math.sin(t1)}`} A8,8 0 0 1 ${cxr + cr * Math.cos(t2)},${cyr + cr * .75 * Math.sin(t2)} `; }
+  o += `<path d="${cloud}" stroke="var(--red)" stroke-width="1.6"/>`;
+  o += `<text x="${ix + 10}" y="${iy + ih - 12}" fill="var(--ink)" style="font-weight:700">Kitchen · ${(cols * .6 * rows * .6).toFixed(1)} m² · coated bay by bay</text>`;
+  o += W < 560 ? `<text x="${ix + iw - 6}" y="${cyr - cr * .75 - 6}" text-anchor="end" fill="var(--red)">Moisture 3%, OK</text>` : `<text x="${Math.min(cxr + cr + 6, ix + iw - 190)}" y="${cyr - cr * .75 - 6}" fill="var(--red)">Slab moisture 3%, OK to coat</text>`;
+  if (sec) {
+    const sx = x0 + rw + 56, sw = Math.min(130, W - sx - 200), L = [["Epoxy topcoat", "0.5 mm", 8], ["Self-levelling body coat", "3 mm", 12], ["Epoxy primer", "0.2 mm", 6], ["Ground concrete slab", "150 mm", 60]];
+    let y = y0 + 28; const tot = L.reduce((a, l) => a + l[2], 0), sc = Math.min(2.2, (g - y0 - 60) / tot);
+    o += `<text x="${sx}" y="${y0 + 12}" fill="var(--ink)" style="font-weight:700">Floor build-up</text>`;
+    L.forEach(([n, d, h], i) => {
+      const hh = h * sc;
+      o += `<rect x="${sx}" y="${y}" width="${sw}" height="${hh}" fill="${i ? "var(--bg)" : "var(--pale)"}" stroke-width="1.4"/>`;
+      if (i === 2) for (let k = 0; k < 40; k++) o += `<circle cx="${sx + 6 + (k * 37) % (sw - 12)}" cy="${y + 5 + (k * 13) % (hh - 10)}" r="1.2" fill="var(--blue)" stroke="none"/>`;
+      if (i === 3) for (let k = -hh; k < sw; k += 12) o += `<line x1="${sx + Math.max(0, k)}" y1="${y + Math.max(0, -k)}" x2="${sx + Math.min(sw, k + hh)}" y2="${y + hh - Math.max(0, k + hh - sw)}" stroke-opacity=".45"/>`;
+      const ly = y + Math.max(hh / 2, 6);
+      o += `<line x1="${sx + sw}" y1="${ly}" x2="${sx + sw + 18}" y2="${ly}"/><text x="${sx + sw + 24}" y="${ly + 4}" fill="var(--ink)">${n}, ${d}</text>`;
+      y += hh + (i === 0 ? 10 : 6);
+    });
+  }
+  s.innerHTML = o + "</g>";
+};
+
+if (s) new ResizeObserver(draw).observe(s); /* absent when a hero photo is set */
+route();
+}
+</script>
+</body>
+</html>
