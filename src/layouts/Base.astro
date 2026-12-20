@@ -44,10 +44,10 @@ const share = `${SITE.hero.photo}?auto=format&fit=crop&w=1200&h=630&q=75`;
 </div></header>
 <main id="main"><slot /></main>
 <footer><div class="wrap">
-  <div class="fgrid">
+  <div class:list={["fgrid", { nomail: !K.email }]}>
     <div><span class="wm">{C.name}</span><a class="fbig" href={tel}>{K.phone}</a><a class="btn" href={wa}>Chat on WhatsApp</a></div>
     <div><h4>Visit</h4><p><span>{K.address}</span><span>{K.hours}</span></p></div>
-    <div class="write"><h4>Write</h4><p><a href={`mailto:${K.email}`}>{K.email}</a></p></div>
+    {K.email && <div class="write"><h4>Write</h4><p><a href={`mailto:${K.email}`}>{K.email}</a></p></div>}
     <div><h4>Pages</h4><nav aria-label="Footer">{pages.slice(1).map(([href, label]) => <a href={href}>{label}</a>)}</nav></div>
   </div>
   <div class="fbot"><span>© {new Date().getFullYear()} {C.name} · {C.regLabel} {C.reg} · {K.address}</span></div>

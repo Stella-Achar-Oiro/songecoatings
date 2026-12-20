@@ -95,7 +95,7 @@ export const SITE = {
     founder: "Ngeso Henry", role: "Founder and Lead Contractor", photo: "",
     clients: ["Main contractors", "Hospitals and clinics", "Schools", "Hotels", "Property developers", "Homeowners"]
   },
-  contact: { phone: "0724 790 193", whatsapp: "254724790193", email: "info@songecoatings.co.ke", address: "Mombasa Road, Nairobi", hours: "Mon to Sat, 7:30 to 17:30" }
+  contact: { phone: "0724 790 193", whatsapp: "254724790193", email: "" /* hidden while empty; add a working address to show it */, address: "Mombasa Road, Nairobi", hours: "Mon to Sat, 7:30 to 17:30" }
 };
 
 export const finishName = (key: string) => SITE.finishes.find(f => f.key === key)?.name ?? key;
