@@ -45,18 +45,18 @@ const share = new URL((await getImage({ src: photoFile(SITE.hero.photo), width: 
 <div id="wipe" aria-hidden="true" transition:persist>{Array.from({ length: 48 }, (_, i) => <i style={`transition-delay:${((i % 8) + Math.floor(i / 8)) * 22}ms`} />)}</div>
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="/"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#3f7d71"/><path d="M6 24L24 6V13L13 24Z" fill="#fff" opacity=".35"/></svg><span>{C.name}</span></a>
-  <ul id="links">{pages.map(([href, label]) => <li><a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a></li>)}<li class="waItem"><a href={wa}>WhatsApp</a></li></ul>
-  <div class="call"><a class="wa" href={wa}>WhatsApp</a><a class="btn" id="navCta" href="/contact/">Book <span>a floor </span>survey</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button></div>
+  <ul id="links">{pages.map(([href, label]) => <li><a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a></li>)}</ul>
+  <div class="call"><a class="btn" id="navCta" href="/contact/">Book <span>a floor </span>survey</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button></div>
 </div></header>
 <main id="main"><slot /></main>
 <footer><div class="wrap">
-  <div class:list={["fgrid", { nomail: !K.email }]}>
-    <div><span class="wm">{C.name}</span><a class="fbig" href={tel}>{K.phone}</a><a class="btn" href={wa}>Chat on WhatsApp</a></div>
-    <div><h2>Visit</h2><p><span>{K.address}</span><span>{K.hours}</span></p></div>
-    {K.email && <div class="write"><h2>Write</h2><p><a href={`mailto:${K.email}`}>{K.email}</a></p></div>}
-    <div><h2>Pages</h2><nav aria-label="Footer">{pages.slice(1).map(([href, label]) => <a href={href}>{label}</a>)}</nav></div>
+  <div class="fgrid">
+    <div class="who"><a class="wm" href="/">{C.name}</a><p>Epoxy, polyurethane and resin floors across {C.town} since {C.since}.</p></div>
+    <div><h2>Contact</h2><div class="fl"><a class="num" href={tel}>{K.phone}</a><a href={wa}>Chat on WhatsApp</a>{K.email && <a href={`mailto:${K.email}`}>{K.email}</a>}</div></div>
+    <div><h2>Visit</h2><div class="fl"><span>{K.address}</span><span>{K.hours}</span></div></div>
+    <div class="fpages"><h2>Pages</h2><nav class="fl" aria-label="Footer">{pages.slice(1).map(([href, label]) => <a href={href}>{label}</a>)}</nav></div>
   </div>
-  <div class="fbot"><span>© {new Date().getFullYear()} {C.name} · {C.regLabel} {C.reg} · {K.address}</span></div>
+  <div class="fbot"><span>© {new Date().getFullYear()} {C.name}</span><span>{C.reg}</span></div>
 </div></footer>
 <script>import "../scripts/ui";</script>
 </body>
