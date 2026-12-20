@@ -1,0 +1,57 @@
+---
+import "@fontsource-variable/archivo/index.css";
+import "@fontsource-variable/eb-garamond/index.css";
+import "@fontsource-variable/eb-garamond/wght-italic.css";
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import { SITE } from "../data/site";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const { company: C, contact: K } = SITE;
+const tel = "tel:" + K.phone.replace(/\s/g, ""), wa = "https://wa.me/" + K.whatsapp;
+const pages = [["/", "Home"], ["/floors/", "Floors"], ["/projects/", "Projects"], ["/about/", "About"], ["/contact/", "Contact"]];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const share = `${SITE.hero.photo}?auto=format&fit=crop&w=1200&h=630&q=75`;
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1614" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {!SITE.indexable && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={C.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={share} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <ClientRouter fallback="swap" />
+  <slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="wipe" aria-hidden="true" transition:persist>{Array.from({ length: 48 }, (_, i) => <i style={`transition-delay:${((i % 8) + Math.floor(i / 8)) * 22}ms`} />)}</div>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="/"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#3f7d71"/><path d="M6 24L24 6V13L13 24Z" fill="#fff" opacity=".35"/></svg><span>{C.name}</span></a>
+  <ul id="links">{pages.map(([href, label]) => <li><a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a></li>)}</ul>
+  <div class="call"><a class="btn" id="navWa" href={wa}>WhatsApp</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button></div>
+</div></header>
+<main id="main"><slot /></main>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><span class="wm">{C.name}</span><a class="fbig" href={tel}>{K.phone}</a><a class="btn" href={wa}>Chat on WhatsApp</a></div>
+    <div><h4>Visit</h4><p><span>{K.address}</span><span>{K.hours}</span></p></div>
+    <div class="write"><h4>Write</h4><p><a href={`mailto:${K.email}`}>{K.email}</a></p></div>
+    <div><h4>Pages</h4><nav aria-label="Footer">{pages.slice(1).map(([href, label]) => <a href={href}>{label}</a>)}</nav></div>
+  </div>
+  <div class="fbot"><span>© {new Date().getFullYear()} {C.name} · {C.regLabel} {C.reg} · {K.address}</span></div>
+</div></footer>
+<script>import "../scripts/ui";</script>
+</body>
+</html>

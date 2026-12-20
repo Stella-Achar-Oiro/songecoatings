@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import Swatch from "../components/Swatch.astro";
+import { SITE } from "../data/site";
+const [lead, ...rest] = SITE.finishes;
+const recent = SITE.projects.filter(p => p.type === lead.key).map(p => p.name).join(", ") || "Ask us for references";
+---
+<Base title={`Coatings and floors | ${SITE.company.name}`} description="Epoxy, industrial coatings, surface preparation, terrazzo, tile and timber floors in Nairobi, with typical times and where each works best.">
+<section class="band ph"><div class="wrap"><h1>Coatings and floors</h1><p class="lede">{SITE.services.intro}</p></div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <article class="fin" id={lead.key}><Swatch finish={lead.key} seed={11} photo={lead.photo} alt={lead.alt} sizes="(max-width: 800px) 92vw, 680px" eager /><div><h2>{lead.name}</h2><p class="lede">{lead.text}</p><dl><dt>Best for</dt><dd>{lead.best}</dd><dt>Typical time</dt><dd>{lead.lead}</dd><dt>Recent</dt><dd>{recent}</dd></dl><p><a class="btn" href={`/contact/?system=${lead.key}`} style="margin-top:20px">Ask about {lead.name.toLowerCase()}</a></p></div></article>
+  <div class="fins2">{rest.map((f, i) => <article class="fc rv" id={f.key}><Swatch finish={f.key} seed={18 + i * 7} photo={f.photo} alt={f.alt} sizes="(max-width: 800px) 92vw, 600px" /><h3>{f.name}</h3><p>{f.text}</p><small><b>Best for</b> {f.best} · <b>Time</b> {f.lead}</small><a href={`/contact/?system=${f.key}`}>Ask about {f.name.toLowerCase()} →</a></article>)}</div>
+</div></section>
+</Base>

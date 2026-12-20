@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import Swatch from "../components/Swatch.astro";
+import { SITE, finishName } from "../data/site";
+const types = [...new Set(SITE.projects.map(p => p.type))];
+---
+<Base title={`Projects | ${SITE.company.name}`} description="Floors by Songe Coatings, listed with the location, finish, area and year.">
+<section class="band ph"><div class="wrap head" style="margin-bottom:0"><div><h1>Projects</h1><p class="lede">Every floor listed with where it is, the finish, the area and when it was finished.</p></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter projects by finish"><button type="button" aria-pressed="true" data-t="all">All</button>{types.map(t => <button type="button" aria-pressed="false" data-t={t}>{finishName(t)}</button>)}</div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap grid" id="grid">{SITE.projects.map((p, i) => <article class:list={["pj", { big: p.big }]} data-type={p.type} data-big={p.big}><Swatch finish={p.type} seed={40 + i * 13} photo={p.photo} alt={p.name} caption={p.name} /><div><h3>{p.name}</h3><dl><div><dt>Finish</dt><dd>{finishName(p.type)}</dd></div><div><dt>Where</dt><dd>{p.place}</dd></div><div><dt>Year</dt><dd>{p.year}</dd></div><div><dt>Scope</dt><dd>{p.scope}</dd></div></dl></div></article>)}</div></section>
+</Base>

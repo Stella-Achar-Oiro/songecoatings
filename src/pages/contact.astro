@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+const K = SITE.contact;
+---
+<Base title={`Book a floor survey | ${SITE.company.name}`} description="Tell us about your floor in Nairobi. Call, WhatsApp or send an enquiry to book a floor survey.">
+<section class="band"><div class="wrap ct">
+  <div><h1>Tell us about your floor</h1><p class="lede">We reply the same working day and measure in person before we quote.</p>
+    <dl><div><dt>Call</dt><dd><a href={"tel:" + K.phone.replace(/\s/g, "")}>{K.phone}</a></dd></div><div><dt>WhatsApp</dt><dd><a href={"https://wa.me/" + K.whatsapp}>Chat with us</a></dd></div><div><dt>Email</dt><dd><a href={"mailto:" + K.email}>{K.email}</a></dd></div><div><dt>Showroom</dt><dd>{K.address}</dd></div><div><dt>Hours</dt><dd>{K.hours}</dd></div></dl></div>
+  <!-- Netlify finds this form at deploy time and stores each submission. data-astro-reload makes it a normal browser submit. -->
+  <form id="f" name="floor-survey" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website" data-astro-reload>
+    <input type="hidden" name="form-name" value="floor-survey" />
+    <p class="hp" aria-hidden="true"><label>Leave this empty<input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+    <div class="pair"><label for="fn">Your name<input id="fn" name="name" required autocomplete="name" /></label><label for="fp">Phone<input id="fp" name="phone" type="tel" required autocomplete="tel" /></label></div>
+    <div class="pair"><label for="ft">System<select id="ft" name="system"><option>Not sure yet</option>{SITE.finishes.map(f => <option data-key={f.key}>{f.name}</option>)}</select></label><label for="fa">Area in m²<input id="fa" name="area" inputmode="numeric" placeholder="About 40" /></label></div>
+    <label for="fl">Site location<input id="fl" name="location" placeholder="Estate or street" /></label>
+    <label for="fm">Anything else<textarea id="fm" name="message" placeholder="Rooms, current base (bare slab, old tiles), when you need it done"></textarea></label>
+    <button class="btn" type="submit" style="justify-self:start">Send enquiry</button>
+  </form>
+</div></section>
+</Base>

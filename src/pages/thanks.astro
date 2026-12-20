@@ -1,0 +1,7 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+---
+<Base title={`Enquiry sent | ${SITE.company.name}`} description="Your enquiry has been sent.">
+<section class="band"><div class="wrap"><h1>Thank you. Your enquiry is in.</h1><p class="lede">If it is urgent, call {SITE.contact.phone} or message us on WhatsApp.</p><p style="margin-top:28px"><a class="btn" href="/projects/">See our projects</a></p></div></section>
+</Base>
