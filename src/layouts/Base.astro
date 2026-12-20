@@ -39,8 +39,8 @@ const share = `${SITE.hero.photo}?auto=format&fit=crop&w=1200&h=630&q=75`;
 <div id="wipe" aria-hidden="true" transition:persist>{Array.from({ length: 48 }, (_, i) => <i style={`transition-delay:${((i % 8) + Math.floor(i / 8)) * 22}ms`} />)}</div>
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="/"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#3f7d71"/><path d="M6 24L24 6V13L13 24Z" fill="#fff" opacity=".35"/></svg><span>{C.name}</span></a>
-  <ul id="links">{pages.map(([href, label]) => <li><a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a></li>)}</ul>
-  <div class="call"><a class="btn" id="navWa" href={wa}>WhatsApp</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button></div>
+  <ul id="links">{pages.map(([href, label]) => <li><a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a></li>)}<li class="waItem"><a href={wa}>WhatsApp</a></li></ul>
+  <div class="call"><a class="wa" href={wa}>WhatsApp</a><a class="btn" id="navCta" href="/contact/">Book <span>a floor </span>survey</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button></div>
 </div></header>
 <main id="main"><slot /></main>
 <footer><div class="wrap">

@@ -30,29 +30,45 @@ document.addEventListener("astro:page-load", () => {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   if (motion) document.querySelectorAll(".rv").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); io.observe(el); } });
 
-  /* Parallax, and a nav that hides on the way down */
-  const layers = [...document.querySelectorAll<SVGElement>("[data-par]")];
+  /* The pour: each step of the day lays its coat across the slab */
+  const pour = motion ? $("pour") : null;
+  const steps = pour ? [...pour.querySelectorAll<HTMLElement>(".coats li")] : [];
+  const layers = pour ? [...pour.querySelectorAll<SVGGElement>("[data-step]")] : [];
+  const lay = (g: SVGGElement, p: number) => {
+    g.style.visibility = p > 0 ? "visible" : "hidden";
+    if (!g.dataset.end) { g.style.opacity = String(p); return; }
+    const e = Number(g.dataset.end) * p;
+    g.querySelectorAll("[data-w]").forEach(r => r.setAttribute("width", String(e)));
+    g.querySelector("[data-edge]")?.setAttribute("transform", `translate(${e * 72} ${e * 22})`);
+  };
+  const drawPour = () => {
+    const at = steps.map(s => { const r = s.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight * 1.02 - (r.top + r.height / 2)) / (innerHeight * 0.42))); });
+    layers.forEach(g => lay(g, at[Number(g.dataset.step)]));
+    const now = Math.max(0, at.findLastIndex(p => p > 0.5));
+    steps.forEach((s, i) => s.classList.toggle("on", i === now));
+  };
+
+  /* A nav that hides on the way down */
   let lastY = scrollY;
   const onScroll = () => {
-    if (motion) for (const el of layers) {
-      const r = el.parentElement!.getBoundingClientRect();
-      if (r.bottom >= 0 && r.top <= innerHeight) el.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -Number(el.dataset.par)}px)`;
-    }
+    if (pour) drawPour();
     nav?.classList.toggle("hide", motion && scrollY > lastY && scrollY > 300 && !nav.classList.contains("open") && !nav.contains(document.activeElement));
     lastY = scrollY;
   };
   addEventListener("scroll", onScroll, { passive: true, signal });
+  addEventListener("resize", onScroll, { signal });
   onScroll();
 
   const lenis = motion ? new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: true }) : null;
 
-  /* Coatings strip */
-  const strip = $("strip");
-  if (strip) {
-    const step = (d: number) => strip.scrollBy({ left: d * ((strip.firstElementChild as HTMLElement).offsetWidth + 18), behavior: motion ? "smooth" : "auto" });
-    $("prev")?.addEventListener("click", () => step(-1), { signal });
-    $("next")?.addEventListener("click", () => step(1), { signal });
-  }
+  /* Systems: the photo follows the row you point at or tab to */
+  const list = $("systems"), photos = [...document.querySelectorAll("#frame .sw")];
+  const showRow = (e: Event) => {
+    const i = [...list!.children].findIndex(li => li.contains(e.target as Node));
+    if (i >= 0) photos.forEach((p, n) => p.classList.toggle("on", n === i));
+  };
+  list?.addEventListener("pointerover", showRow, { signal });
+  list?.addEventListener("focusin", showRow, { signal });
 
   /* Project filter */
   const tabs = $("tabs");

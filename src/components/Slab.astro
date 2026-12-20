@@ -1,0 +1,44 @@
+---
+/* Cutaway of a coated slab. Drawn finished; ui.ts replays it on scroll.
+   Surfaces use floor units: u along the slab (0 to 10), v across it (0 to 5). */
+import { rnd } from "../lib/swatches";
+const U = [72, 22], V = [62, -34], O = [20, 290], DEPTH = 84;
+const top = (z: number) => `matrix(${U[0]} ${U[1]} ${V[0]} ${V[1]} ${O[0]} ${O[1] - z})`;
+const front = (z: number) => `matrix(${U[0]} ${U[1]} 0 1 ${O[0]} ${O[1] - z})`;
+const side = (z: number, h: number) => `${O[0]},${O[1] - z} ${O[0] + V[0] * 5},${O[1] - z + V[1] * 5} ${O[0] + V[0] * 5},${O[1] - z + V[1] * 5 + h} ${O[0]},${O[1] - z + h}`;
+const r = rnd(7);
+const dots = (n: number, fills: string[]) => Array.from({ length: n }, () => ({ u: r() * 10, v: r() * 5, s: 0.015 + r() * 0.04, f: fills[Math.floor(r() * fills.length)] }));
+const bare = dots(170, ["#7f807b", "#b9bab5", "#8d8e88"]);
+const arcs = Array.from({ length: 72 }, (_, i) => ({ u: (i % 18) * 0.5, v: 0.6 + Math.floor(i / 18) * 1.2 + r() * 0.12, s: 0.58 }));
+const crack = "M1.2 0 L1.7 .8 L1.5 1.6 L2.3 2.5 L2.2 3.4 L2.9 4.2 L2.8 5 M2.3 2.5 L3.6 2.8 L4.6 2.5 L6.1 3.1 L7.4 2.9 L8.3 3.3";
+// step = position in SITE.day; z = top of the coat; h = its drawn thickness (exaggerated)
+const coats = [
+  { step: 3, end: 7, z: 5, h: 5, top: "#8d7a52", front: "#6d5d3c", side: "#57492d" },
+  { step: 4, end: 5.6, z: 27, h: 22, top: "#2f5f56", front: "#234942", side: "#183530" },
+  { step: 5, end: 4.2, z: 37, h: 10, top: "#1f4a42", front: "#5f9488", side: "#3f7267" },
+];
+---
+<svg viewBox="0 60 1090 540" role="img" aria-label="Cutaway of a floor: concrete slab, ground surface, repaired cracks, primer, self-levelling body coat and gloss topcoat">
+  <defs>
+    <linearGradient id="gloss" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".55" stop-color="#fff" stop-opacity=".5" /><stop offset="1" stop-color="#fff" stop-opacity=".08" /></linearGradient>
+  </defs>
+  <g>
+    <rect width="10" height={DEPTH} transform={front(0)} fill="#83847f" />
+    <polygon points={side(0, DEPTH)} transform={`translate(${U[0] * 10} ${U[1] * 10})`} fill="#676863" />
+    <g transform={top(0)}><rect width="10" height="5" fill="#9b9c96" />{bare.map(d => <circle cx={d.u} cy={d.v} r={d.s} fill={d.f} />)}<path d={crack} fill="none" stroke="#55564f" stroke-width=".05" /></g>
+  </g>
+  <g data-step="0"><g transform={top(0)}><rect y="4.82" width="10" height=".18" fill="#4f78e0" /></g></g>
+  <g data-step="1" data-end="8.6">
+    <clipPath id="c1"><rect data-w width="8.6" height="5" /></clipPath>
+    <g transform={top(0)}><g clip-path="url(#c1)"><rect width="8.6" height="4.82" fill="#c3c4be" />{arcs.map(a => <circle cx={a.u} cy={a.v} r={a.s} fill="none" stroke="#cfd0ca" stroke-width=".035" />)}<path d={crack} fill="none" stroke="#6a6b64" stroke-width=".05" /></g></g>
+  </g>
+  <g data-step="2"><g transform={top(0)}><path d={crack} fill="none" stroke="#f1efe6" stroke-width=".12" stroke-linejoin="round" /></g></g>
+  {coats.map(c => <g data-step={c.step} data-end={c.end}>
+    <rect data-w width={c.end} height={c.h} transform={front(c.z)} fill={c.front} />
+    <g data-edge transform={`translate(${U[0] * c.end} ${U[1] * c.end})`}><polygon points={side(c.z, c.h)} fill={c.side} /></g>
+    <clipPath id={`c${c.step}`}><rect data-w width={c.end} height="5" /></clipPath>
+    <g transform={top(c.z)}><g clip-path={`url(#c${c.step})`}><rect width={c.end} height="5" fill={c.top} />
+      {c.step === 5 && [0.3, 1.6, 2.9].map(u => <polygon points={`${u},0 ${u + 0.75},0 ${u + 0.75},5 ${u},5`} fill="url(#gloss)" />)}
+    </g></g>
+  </g>)}
+</svg>

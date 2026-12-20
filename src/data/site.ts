@@ -6,7 +6,8 @@
      screed: Mitch Harris, https://unsplash.com/photos/a-close-up-view-of-a-gray-marble-floor-cPZ21gvclO8
      terrazzo: Tsuyoshi Kozu, https://unsplash.com/photos/black-and-white-checkered-floor-tiles-pattern-MlwjEewV86s
      tile: Tile Merchant Ireland, https://unsplash.com/photos/three-chairs-sitting-on-a-marble-floor-in-a-room-v9oBtvRCKHk
-     timber: Christian Lue, https://unsplash.com/photos/empty-room-with-wooden-floor-and-large-window-4YhNRgL59Fc */
+     timber: Christian Lue, https://unsplash.com/photos/empty-room-with-wooden-floor-and-large-window-4YhNRgL59Fc
+     crew: Mugabi Owen, https://unsplash.com/photos/construction-workers-pouring-concrete-with-a-wheelbarrow-7X4Udm-RXwU */
 export const SITE = {
   url: "https://songecoatings.netlify.app",
   /* Set to true once the sample figures, projects and quote are replaced */
@@ -19,6 +20,7 @@ export const SITE = {
     photo: "https://images.unsplash.com/photo-1774021793488-f2902f8e1321",
     alt: "Empty hall with a dark, glossy floor reflecting the ceiling lights"
   },
+  crew: { photo: "https://images.unsplash.com/photo-1764856601179-dfeca7b37e4c", alt: "Two workers in overalls pouring concrete onto a floor slab" },
   stats: [ { v: "85,000 m²", k: "Floor coated and laid" }, { v: "14", k: "Years laying floors" }, { v: "320+", k: "Projects finished" }, { v: "24", k: "Applicators and finishers" } ],
   finishes: [
     { key: "epoxy", name: "Epoxy floor coatings", text: "Self-levelling and roller applied epoxy systems that are seamless, hygienic and wipe clean.", best: "Hospitals, labs, kitchens, garages", lead: "3 to 5 days", alt: "Commercial kitchen with a smooth pale floor", photo: "https://images.unsplash.com/photo-1589109807644-924edf14ee09" },
@@ -41,8 +43,9 @@ export const SITE = {
     { t: "7:30", name: "Test and mask", text: "Moisture and hardness tested, walls and drains masked." },
     { t: "8:30", name: "Diamond grind", text: "Laitance ground off with dust extraction, so the coating can grip." },
     { t: "11:00", name: "Repair", text: "Cracks and joints filled, the floor vacuumed clean." },
-    { t: "1:00", name: "Prime", text: "Primer rolled in and left to tack before the body coat." },
-    { t: "4:00", name: "Body coat", text: "Self-levelling coat spread and spiked. Topcoat follows next morning." }
+    { t: "1:00", name: "Prime", text: "Primer rolled in and left to tack before the body coat.", mm: "0.2 mm" },
+    { t: "4:00", name: "Body coat", text: "Self-levelling coat spread and spiked.", mm: "3 mm" },
+    { t: "Next morning", name: "Topcoat", text: "The gloss coat goes on once the body coat has set.", mm: "0.5 mm" }
   ],
   process: [
     { name: "Survey", text: "We measure, check levels and test the screed for moisture." },

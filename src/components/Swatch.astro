@@ -1,14 +1,14 @@
 ---
 import { drawSwatch } from "../lib/swatches";
-interface Props { finish?: string; seed?: number; photo?: string; alt?: string; caption?: string; sizes?: string; eager?: boolean; parallax?: string }
-const { finish = "", seed = 1, photo, alt = "", caption, sizes = "100vw", eager = false, parallax } = Astro.props;
+interface Props { finish?: string; seed?: number; photo?: string; alt?: string; caption?: string; sizes?: string; eager?: boolean; on?: boolean }
+const { finish = "", seed = 1, photo, alt = "", caption, sizes = "100vw", eager = false, on = false } = Astro.props;
 // Unsplash resizes on request; local files are served as they are.
 const at = (w: number) => `${photo}?auto=format&fit=crop&w=${w}&q=75`;
 const remote = photo?.startsWith("https://images.unsplash.com/");
 ---
-<div class="sw">
+<div class:list={["sw", { on }]}>
   {photo
     ? <img src={remote ? at(1200) : photo} srcset={remote ? [480, 800, 1200, 2000].map(w => `${at(w)} ${w}w`).join(", ") : undefined} sizes={remote ? sizes : undefined} alt={alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} />
-    : <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-par={parallax} set:html={drawSwatch(finish, seed)} />}
+    : <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={drawSwatch(finish, seed)} />}
   {!photo && caption && <span class="cap">Photo · {caption}</span>}
 </div>

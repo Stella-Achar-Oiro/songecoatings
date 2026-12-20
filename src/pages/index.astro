@@ -1,41 +1,46 @@
 ---
 import Base from "../layouts/Base.astro";
 import Swatch from "../components/Swatch.astro";
+import Slab from "../components/Slab.astro";
 import { SITE, finishName } from "../data/site";
-const [first, ...rest] = SITE.projects;
-const recent = [first, ...rest.slice(0, 2)];
 ---
 <Base title={`${SITE.company.name} | Epoxy and resin floors in Nairobi`} description={SITE.hero.intro}>
 <script is:inline slot="head">
 /* Links shared before the upgrade used #floors, #projects and so on */
 ["floors", "projects", "about", "contact"].includes(location.hash.slice(1)) && location.replace("/" + location.hash.slice(1) + "/");
 </script>
-<section class="band hero"><div class="wrap">
-  <h1 id="heroH">{SITE.hero.headline}</h1>
-  <div class="hrow"><p class="lede">{SITE.hero.intro}</p>
-    <div class="ctas"><a class="btn" href="/contact/">{SITE.hero.cta}</a><a class="btn ghost" href="/floors/">See our systems</a></div></div>
-  <div class="plan"><Swatch photo={SITE.hero.photo} alt={SITE.hero.alt} finish="epoxy" sizes="(max-width: 1240px) 92vw, 1240px" eager /></div>
-</div></section>
-<section class="band stats"><div class="wrap">
-  <div class="sr rv">{SITE.stats.map(s => <div><b>{s.v}</b>{s.k}</div>)}</div>
-  <p class="note">Figures, projects and quotes are samples, and photos are stock images, until replaced. The company name, founder and phone are real.</p>
-</div></section>
-<section class="band book"><div class="wrap">
-  <div class="head rv"><div><h2>The coatings book</h2><p class="lede">Six systems, each applied by our own crews. Pick one to see where it works best.</p></div><div class="arrows"><button type="button" id="prev" aria-label="Previous finish">←</button><button type="button" id="next" aria-label="Next finish">→</button></div></div>
-  <div class="strip rv" id="strip">{SITE.finishes.map((f, i) => <a class="chip" href={`/floors/#${f.key}`}><Swatch finish={f.key} seed={11 + i * 7} photo={f.photo} sizes="290px" /><h3>{f.name}</h3><p>{f.best}</p></a>)}</div>
-</div></section>
-<section class="band"><div class="wrap">
-  <div class="head rv"><h2>Recent floors</h2><a class="btn ghost" href="/projects/">All projects</a></div>
-  <div class="feat">
-    {[recent.slice(0, 1), recent.slice(1)].map((group, g) => {
-      const cards = group.map((p, i) => <a class="fp rv" href="/projects/"><Swatch finish={p.type} seed={40 + (g + i) * 13} photo={p.photo} alt={p.name} caption={p.name} parallax=".08" sizes="(max-width: 800px) 92vw, 720px" /><div><h3>{p.name}</h3><small>{finishName(p.type)} · {p.place} · {p.year}</small></div></a>);
-      return g ? <div class="side">{cards}</div> : cards;
-    })}
+<section class="hero">
+  <Swatch photo={SITE.hero.photo} alt={SITE.hero.alt} finish="epoxy" sizes="max(100vw, 130vh)" eager />
+  <div class="wrap">
+    <h1 id="heroH">{SITE.hero.headline}</h1>
+    <div class="hrow"><p class="lede">{SITE.hero.intro}</p>
+      <div class="ctas"><a class="btn" href="/contact/">{SITE.hero.cta}</a><a class="more" href="/floors/">See our systems</a></div></div>
+  </div>
+</section>
+<section class="band pour" id="pour"><div class="wrap">
+  <h2>A floor, coat by coat</h2>
+  <p class="lede">A typical 60 m² kitchen, from bare concrete at 7:30 to a body coat by evening.</p>
+  <div class="pg">
+    <div class="stage"><Slab /></div>
+    <ol class="coats">{SITE.day.map(d => <li><time>{d.t}</time><h3>{d.name}</h3><p>{d.text}</p>{d.mm && <span class="mm">{d.mm} thick</span>}</li>)}</ol>
   </div>
 </div></section>
-<section class="band day"><div class="wrap">
-  <div class="head rv"><div><h2>One floor, one day</h2><p class="lede">A typical 60 m² kitchen floor, from bare concrete to a primed and coated surface by evening.</p></div></div>
-  <ol class="hours">{SITE.day.map(d => <li class="rv"><b>{d.t}</b><h3>{d.name}</h3><p>{d.text}</p></li>)}</ol>
+<section class="band sys"><div class="wrap">
+  <h2>The coatings book</h2>
+  <p class="lede">Six systems, each applied by our own crews.</p>
+  <div class="sg">
+    <ul class="sl" id="systems">{SITE.finishes.map((f, i) => <li><a href={`/floors/#${f.key}`}><Swatch finish={f.key} seed={11 + i * 7} photo={f.photo} sizes="84px" /><h3>{f.name}</h3><small>{f.lead}</small><p>{f.best}</p></a></li>)}</ul>
+    <div class="frame" id="frame" aria-hidden="true">{SITE.finishes.map((f, i) => <Swatch finish={f.key} seed={11 + i * 7} photo={f.photo} sizes="480px" on={i === 0} />)}</div>
+  </div>
 </div></section>
-<section class="band"><div class="wrap cta rv"><h2>Have a floor in mind? We will measure it free of charge.</h2><a class="btn" href="/contact/">{SITE.hero.cta}</a></div></section>
+<section class="band recent"><div class="wrap">
+  <div class="head"><h2>Recent floors</h2><a class="btn ghost" href="/projects/">All projects</a></div>
+  <div class="r3">{SITE.projects.slice(0, 3).map((p, i) => <a href="/projects/"><Swatch finish={p.type} seed={40 + i * 13} photo={p.photo} alt={p.name} sizes="(max-width: 800px) 92vw, 560px" /><h3>{p.name}</h3><p>{finishName(p.type)}, {p.year}</p></a>)}</div>
+  <dl class="figs">{SITE.stats.map(s => <div><dt>{s.k.toLowerCase()}</dt><dd>{s.v}</dd></div>)}</dl>
+  <p class="note">Figures, projects and quotes are samples, and photos are stock images, until replaced. The company name, founder and phone are real.</p>
+</div></section>
+<section class="hero close">
+  <Swatch photo={SITE.crew.photo} alt={SITE.crew.alt} finish="concrete" sizes="max(100vw, 130vh)" />
+  <div class="wrap"><h2>Have a floor in mind? We will measure it free of charge.</h2><a class="btn" href="/contact/">{SITE.hero.cta}</a></div>
+</section>
 </Base>

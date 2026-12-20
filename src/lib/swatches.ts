@@ -1,5 +1,5 @@
 /* Drawn material swatches, used wherever there is no real photo */
-const rnd = (seed: number) => { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+export const rnd = (seed: number) => { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; };
 let gid = 0;
 const SW: Record<string, (r: () => number) => string> = {
   tile(r) { let o = `<rect width="200" height="200" fill="#b9b5ad"/>`; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const l = 86 + r() * 6; o += `<rect x="${x * 50 + 1.5}" y="${y * 50 + 1.5}" width="47" height="47" fill="hsl(36 8% ${l - 6}%)"/>`; } for (let k = 0; k < 7; k++) { const x = r() * 200, y = r() * 200; o += `<path d="M${x} ${y}q${30 + r() * 40} ${r() * 30 - 15} ${60 + r() * 60} ${r() * 40 - 20}" stroke="#8f887d" stroke-width="${.5 + r() * .8}" fill="none" opacity=".6"/>`; } return o + `<path d="M0 200L200 0" stroke="#fff" stroke-opacity=".3" stroke-width="44"/><path d="M0 150L150 0" stroke="#fff" stroke-opacity=".15" stroke-width="10"/>`; },
